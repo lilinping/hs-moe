@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HS-MoE v4.5 Minimal Run Data Contract",
+  "description": "对应 v4.5 技术研究报告第 13 页的最小运行记录。仅供结构校验的样例使用 synthetic_fixture，无适用值或未测量值填 null。",
+  "type": "object",
+  "required": ["record_kind", "protocol", "data", "path", "change_control"],
+  "properties": {
+    "record_kind": {"enum": ["run", "synthetic_fixture"]},
+    "protocol": {
+      "type": "object",
+      "required": [
+        "version", "run_id", "experiment_arm", "pair_id", "random_seed", "fixed_revisions",
+        "precision", "runtime", "hardware", "routing_config", "trainable_tensors"
+      ],
+      "properties": {
+        "version": {"const": "v4.5"},
+        "run_id": {"$ref": "#/$defs/text"},
+        "experiment_arm": {"$ref": "#/$defs/text"},
+        "pair_id": {"$ref": "#/$defs/text", "description": "配对编号或预注册的事件簇、到达流等重复单元标识"},
+        "random_seed": {"type": ["integer", "null"]},
+        "fixed_revisions": {
+          "type": "object",
+          "required": ["code", "base_model", "tokenizer"],
+          "properties": {
+            "code": {"$ref": "#/$defs/nullable_text"},
+            "base_model": {"$ref": "#/$defs/nullable_text"},
+            "tokenizer": {"$ref": "#/$defs/nullable_text"}
+          },
+          "additionalProperties": {"$ref": "#/$defs/text"},
+          "description": "锁定代码提交及适用的模型、tokenizer revision，可附配置与权重哈希"
+        },
+        "precision": {"$ref": "#/$defs/nullable_text"},
+        "runtime": {"$ref": "#/$defs/nullable_text"},
+        "hardware": {"$ref": "#/$defs/nullable_text"},
+        "routing_config": {"$ref": "#/$defs/nullable_text", "description": "路由配置或可复核的配置快照标识"},
+        "trainable_tensors": {"type": "array", "items": {"$ref": "#/$defs/text"}, "uniqueItems": true}
+      }
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "snapshot", "data_hash", "license", "authorization", "task_template_or_event_cluster", "split_role",
+        "applicable_time", "visibility_cutoff", "arrival_order", "evaluation_rules", "eval_hashes", "independent_verification"
+      ],
+      "properties": {
+        "snapshot": {"$ref": "#/$defs/nullable_text"},
+        "data_hash": {"type": ["string", "null"], "pattern": "^[A-Fa-f0-9]{64}$"},
+        "license": {"$ref": "#/$defs/nullable_text"},
+        "authorization": {"$ref": "#/$defs/nullable_text"},
+        "task_template_or_event_cluster": {"$ref": "#/$defs/text"},
+        "split_role": {"$ref": "#/$defs/text"},
+        "applicable_time": {"type": ["string", "null"], "format": "date-time", "description": "查询适用时点 t"},
+        "visibility_cutoff": {"type": ["string", "null"], "format": "date-time", "description": "证据可见时点 a"},
+        "arrival_order": {"$ref": "#/$defs/nullable_text", "description": "锁定的任务或请求到达顺序，或可复核的顺序记录标识"},
+        "evaluation_rules": {"$ref": "#/$defs/nullable_text"},
+        "eval_hashes": {"type": "array", "items": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"}, "uniqueItems": true},
+        "independent_verification": {"$ref": "#/$defs/nullable_text", "description": "独立核验结果或结果记录标识"}
+      }
+    },
+    "path": {
+      "type": "object",
+      "required": [
+        "track", "anchor", "hypothesis", "gate_decision", "intent", "checkpoint", "parent_version",
+        "training_window", "data_cursor", "update_steps", "effective_tokens", "outcome",
+        "budget_ledger", "physical_link_bytes", "device_time", "wait_seconds", "failure_reason"
+      ],
+      "properties": {
+        "track": {"enum": ["A", "B"]},
+        "anchor": {"enum": ["evo", "phys", null], "description": "演化锚点、物理锚点或不涉及模型锚点的试验。缓存容量和负载记录归物理锚点。"},
+        "hypothesis": {"enum": ["H1", "H1a", "H1b", "H1c", "H1d", "H1e", "H2", "H3", "H4", "H5", "H6", "H6a", "H6b", "H6c", "H6d", "H7", "H8", "H9"]},
+        "gate_decision": {"$ref": "#/$defs/nullable_text"},
+        "intent": {"$ref": "#/$defs/text", "description": "预注册比较或预注册记录标识"},
+        "checkpoint": {"$ref": "#/$defs/nullable_text"},
+        "parent_version": {"$ref": "#/$defs/nullable_text"},
+        "training_window": {"$ref": "#/$defs/nullable_text"},
+        "data_cursor": {"$ref": "#/$defs/nullable_text"},
+        "update_steps": {"type": ["integer", "null"], "minimum": 0},
+        "effective_tokens": {"type": ["integer", "null"], "minimum": 0},
+        "outcome": {
+          "type": "object",
+          "required": ["primary_metric_value", "stop_reason", "right_censored"],
+          "properties": {
+            "primary_metric_value": {"type": ["number", "null"]},
+            "effect_point_estimate": {"type": "number"},
+            "ci_lower": {"type": "number"},
+            "ci_upper": {"type": "number"},
+            "weak_domain_value": {"type": "number"},
+            "max_forgetting": {"type": "number"},
+            "stop_reason": {"enum": ["PASS", "FAIL", "INCONCLUSIVE", "BUDGET_STOP", "EARLY_STOP", "NOT_RUN"]},
+            "right_censored": {"type": "boolean", "description": "成本到达质量目标分析中，耗尽预算或未达质量目标时标记，并保留实际累计消耗"}
+          },
+          "if": {"properties": {"stop_reason": {"const": "PASS"}}},
+          "then": {"properties": {"primary_metric_value": {"type": "number"}}}
+        },
+        "budget_ledger": {
+          "type": "array",
+          "description": "探针、重放、失败与重跑逐项按阶段记账，保留各类设备时、FLOPs、能耗和字节等各自单位",
+          "items": {
+            "type": "object",
+            "required": ["stage", "item", "value", "unit"],
+            "properties": {
+              "stage": {"$ref": "#/$defs/text"},
+              "item": {"$ref": "#/$defs/text"},
+              "value": {"type": "number", "minimum": 0},
+              "unit": {"$ref": "#/$defs/text", "description": "例如实际 gpu_hour、npu_hour、cpu_core_hour、flop、joule、sec 或 byte"},
+              "note": {"type": "string"}
+            }
+          }
+        },
+        "physical_link_bytes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["link", "cause", "bytes"],
+            "properties": {
+              "link": {"$ref": "#/$defs/text"},
+              "cause": {"$ref": "#/$defs/text", "description": "按需求缺页、预取、重载等触发原因记账"},
+              "bytes": {"type": "integer", "minimum": 0}
+            }
+          }
+        },
+        "device_time": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["device", "seconds"],
+            "properties": {"device": {"$ref": "#/$defs/text"}, "seconds": {"type": "number", "minimum": 0}}
+          }
+        },
+        "wait_seconds": {"type": ["number", "null"], "minimum": 0},
+        "failure_reason": {"$ref": "#/$defs/nullable_text"}
+      }
+    },
+    "change_control": {
+      "type": "object",
+      "required": ["dependency_snapshots", "withdrawal_or_quarantine", "version_approval", "canary_result", "rollback_target", "recovery_seconds"],
+      "properties": {
+        "dependency_snapshots": {"type": "array", "items": {"$ref": "#/$defs/text"}, "uniqueItems": true},
+        "withdrawal_or_quarantine": {"$ref": "#/$defs/nullable_text"},
+        "version_approval": {"$ref": "#/$defs/nullable_text"},
+        "canary_result": {"$ref": "#/$defs/nullable_text"},
+        "rollback_target": {"$ref": "#/$defs/nullable_text"},
+        "recovery_seconds": {"type": ["number", "null"], "minimum": 0},
+        "interface": {"$ref": "#/$defs/text", "description": "H9 候选快照接口标识，适用时随候选登记"},
+        "state_hash": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$", "description": "H9 候选快照状态哈希，适用时随候选登记"}
+      }
+    }
+  },
+  "if": {"properties": {"record_kind": {"const": "run"}}},
+  "then": {
+    "properties": {
+      "protocol": {"properties": {"fixed_revisions": {"properties": {"code": {"$ref": "#/$defs/text"}}}}},
+      "data": {
+        "properties": {
+          "snapshot": {"$ref": "#/$defs/text"},
+          "data_hash": {"type": "string"},
+          "license": {"$ref": "#/$defs/text"},
+          "authorization": {"$ref": "#/$defs/text"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "nullable_text": {"type": ["string", "null"], "minLength": 1}
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "protocol": {
+    "version": "v4.4-example",
+    "topo": "topo_2x3_h1c",
+    "seed_pair": [42, 43],
+    "fixed_revisions": {
+      "base_model": "Qwen/Qwen3-0.6B-Base@<revision-hash>",
+      "tokenizer": "Qwen/Qwen3-0.6B-Base@<revision-hash>",
+      "code": "https://github.com/<your-org>/hs-moe-v44@<commit-hash>",
+      "dataset": "<dataset-sha256>"
+    },
+    "eval_hashes": ["<sealed-eval-set-sha256>"]
+  },
+  "data": {
+    "data_type": "synthetic_replay",
+    "effective_time_range": ["2026-01-01T00:00:00Z", "2026-06-30T23:59:59Z"],
+    "visibility_cutoff": "2026-06-30T23:59:59Z",
+    "license": "CC-BY-4.0",
+    "data_hash": "<data-sha256>",
+    "eval_report": "reports/h_sys_s0_eval.json"
+  },
+  "path": {
+    "gate_decision": "TKE_retrieval_hit",
+    "track": "A",
+    "anchor": "evo",
+    "hypothesis": "H-Sys",
+    "intent": "PREREG: 验证 S0 原型在过时文档投毒测试集上拒绝响应过期答案的比例",
+    "outcome": {
+      "primary_metric_value": 0.87,
+      "effect_point_estimate": 14.2,
+      "ci_lower": 9.8,
+      "weak_domain_value": 0.71,
+      "max_forgetting": 0.0,
+      "stop_reason": "PASS"
+    },
+    "unit_cost": {
+      "gpu_hours": 0.0,
+      "flops_estimate": 0,
+      "peak_hBM_bytes": 0,
+      "peak_ram_bytes": 4294967296,
+      "energy_joule": 1440000,
+      "wallclock_sec": 36000,
+      "network_bytes": 1073741824
+    },
+    "failure_reason": null,
+    "parent_version": "v4.4-S0-base",
+    "budget_ledger": [
+      {"item": "C_eval", "value": 10, "unit": "gpu_hour", "note": "CPU 换算的等价记账，非真实 GPU 占用"},
+      {"item": "C_eval", "value": 0, "unit": "sec", "note": "示例占位，实际请按真实值填写"}
+    ]
+  }
+}

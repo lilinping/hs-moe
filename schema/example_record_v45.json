@@ -1,0 +1,65 @@
+{
+  "record_kind": "synthetic_fixture",
+  "protocol": {
+    "version": "v4.5",
+    "run_id": "fixture-h4-not-run",
+    "experiment_arm": "complete_tke",
+    "pair_id": "fixture-event-cluster",
+    "random_seed": null,
+    "fixed_revisions": {
+      "code": null,
+      "base_model": null,
+      "tokenizer": null
+    },
+    "precision": null,
+    "runtime": null,
+    "hardware": null,
+    "routing_config": null,
+    "trainable_tensors": []
+  },
+  "data": {
+    "snapshot": null,
+    "data_hash": null,
+    "license": null,
+    "authorization": null,
+    "task_template_or_event_cluster": "fixture-event-cluster",
+    "split_role": "fixture",
+    "applicable_time": null,
+    "visibility_cutoff": null,
+    "arrival_order": null,
+    "evaluation_rules": null,
+    "eval_hashes": [],
+    "independent_verification": null
+  },
+  "path": {
+    "track": "A",
+    "anchor": null,
+    "hypothesis": "H4",
+    "gate_decision": null,
+    "intent": "仅验证记录结构，未执行实验。",
+    "checkpoint": null,
+    "parent_version": null,
+    "training_window": null,
+    "data_cursor": null,
+    "update_steps": null,
+    "effective_tokens": null,
+    "outcome": {
+      "primary_metric_value": null,
+      "stop_reason": "NOT_RUN",
+      "right_censored": false
+    },
+    "budget_ledger": [],
+    "physical_link_bytes": [],
+    "device_time": [],
+    "wait_seconds": null,
+    "failure_reason": null
+  },
+  "change_control": {
+    "dependency_snapshots": [],
+    "withdrawal_or_quarantine": null,
+    "version_approval": null,
+    "canary_result": null,
+    "rollback_target": null,
+    "recovery_seconds": null
+  }
+}

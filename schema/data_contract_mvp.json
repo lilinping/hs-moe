@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HS-MoE v4.4 Minimal Viable Data Contract (MVP Schema)",
+  "description": "所有实验臂共享的最小可复现状态记录。字段分组见报告 §7。任何提交到本仓库实验结果的记录必须包含协议层、数据层、路径层三组的全部必填项。",
+  "type": "object",
+  "required": ["protocol", "data", "path"],
+  "properties": {
+    "protocol": {
+      "description": "协议层：固定可复现状态",
+      "type": "object",
+      "required": ["version", "topo", "seed_pair", "fixed_revisions", "eval_hashes"],
+      "properties": {
+        "version": {"type": "string", "description": "报告版本，如 v4.4"},
+        "topo": {"type": "string", "description": "拓扑，如 topo_2x2_smoke / topo_2x3_h1c"},
+        "seed_pair": {
+          "type": "array", "minItems": 2, "maxItems": 2,
+          "items": {"type": "integer"},
+          "description": "配对种子对（粗筛最低要求）"
+        },
+        "fixed_revisions": {
+          "type": "object",
+          "description": "基座/tokenizer/数据/代码 revision 哈希；key = 资源类型，value = 固定的 git/revision hash",
+          "additionalProperties": {"type": "string"}
+        },
+        "eval_hashes": {
+          "type": "array", "items": {"type": "string"},
+          "description": "验收集密封 SHA-256"
+        }
+      }
+    },
+    "data": {
+      "description": "数据层：许可与时间约束",
+      "type": "object",
+      "required": ["data_type", "license", "data_hash"],
+      "properties": {
+        "data_type": {"type": "string", "description": "如 replay/real/synthetic/interleaved_multiuser"},
+        "effective_time_range": {
+          "type": "array", "minItems": 2, "maxItems": 2,
+          "items": {"type": "string"},
+          "description": "TKE 双时点：事实生效时间 t 的左闭右开区间 [t_start, t_end)"
+        },
+        "visibility_cutoff": {"type": "string", "description": "知识可见截止时间 a，防未来证据泄漏"},
+        "license": {"type": "string", "description": "数据许可标识"},
+        "data_hash": {"type": "string", "description": "数据集 SHA-256"},
+        "eval_report": {"type": "string", "description": "独立评估报告路径或标识"}
+      }
+    },
+    "path": {
+      "description": "路径层：门控决策与成本记账",
+      "type": "object",
+      "required": ["gate_decision", "track", "anchor", "hypothesis", "intent", "outcome", "budget_ledger"],
+      "properties": {
+        "gate_decision": {"type": "string", "description": "如 TKE 命中 / 成果复用 / 工具路由 / 进入专家训练"},
+        "track": {"enum": ["A", "B"], "description": "Track A 系统层 / Track B 神经层"},
+        "anchor": {"enum": ["evo", "phys", "cache"], "description": "演化锚点 / 物理锚点 / 缓存-冲突锚点（禁止跨锚点外推）"},
+        "hypothesis": {
+          "enum": ["H-Sys", "H-Pool", "H-Mod", "H-Cache", "H-Life"],
+          "description": "五大正交假设之一"
+        },
+        "intent": {"type": "string", "description": "本次实验的预注册意图（PREREG 不可事后修改）"},
+        "outcome": {
+          "type": "object",
+          "required": ["primary_metric_value", "stop_reason"],
+          "properties": {
+            "primary_metric_value": {"type": "number"},
+            "effect_point_estimate": {"type": "number", "description": "如 +3.2pp"},
+            "ci_lower": {"type": "number"},
+            "weak_domain_value": {"type": "number", "description": "最弱域成绩"},
+            "max_forgetting": {"type": "number", "description": "旧域最大遗忘"},
+            "stop_reason": {"enum": ["PASS", "FAIL", "INCONCLUSIVE", "BUDGET_STOP", "EARLY_STOP"],
+              "description": "硬停止须注明原因，禁事后筛选"}
+          }
+        },
+        "unit_cost": {
+          "type": "object",
+          "properties": {
+            "gpu_hours": {"type": "number"},
+            "flops_estimate": {"type": "number", "description": "FLOPs 与设备小时分别报告"},
+            "peak_hBM_bytes": {"type": "number", "description": "峰值显存"},
+            "peak_ram_bytes": {"type": "number"},
+            "energy_joule": {"type": "number"},
+            "wallclock_sec": {"type": "number"},
+            "network_bytes": {"type": "number"}
+          }
+        },
+        "failure_reason": {"type": ["string", "null"], "description": "若 stop_reason != PASS，逐项归因"},
+        "parent_version": {"type": "string", "description": "基于哪个检查点/快照版本"},
+        "budget_ledger": {
+          "type": "array",
+          "description": "C_mod 分项记账：C_warmup / C_expert / C_router / C_align / C_joint / C_replay / C_eval / C_retry，按阶段互斥",
+          "items": {
+            "type": "object",
+            "required": ["item", "value"],
+            "properties": {
+              "item": {"enum": ["C_warmup", "C_expert", "C_router", "C_align", "C_joint", "C_replay", "C_eval", "C_retry"]},
+              "value": {"type": "number"},
+              "unit": {"enum": ["gpu_hour", "flop", "joule", "sec", "byte"]},
+              "note": {"type": "string"}
+            }
+          }
+        }
+      }
+    }
+  }
+}
