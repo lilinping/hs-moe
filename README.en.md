@@ -10,8 +10,8 @@ The project has yet to run GPU training or inference. Numbers in the report are 
 
 | File | Contents |
 |---|---|
-| [v4.5 research report](HS-MoE_v4.5_技术研究报告.pdf) | Chinese PDF, 16 pages. Pages 12–13 cover budget, statistics, and the data contract. Pages 14–15 cover primary literature. Page 16 lists acceptance criteria. |
-| [v4.5 Markdown sources](report/v4.5/) | Source order is [front](report/v4.5/front.md), [hypotheses](report/v4.5/hypotheses.md), [systems](report/v4.5/systems.md), [protocol](report/v4.5/protocol.md), [literature](report/v4.5/literature.md), and [close](report/v4.5/close.md). |
+| [v4.5 technical report (English PDF)](HS-MoE_v4.5_Technical_Report_EN.pdf) · [English Markdown](report/v4.5/technical-report.en.md) | Primary edition, 16 pages. Pages 12–13 cover budget, statistics, and the data contract. Pages 14–15 cover primary literature. Page 16 lists acceptance criteria. |
+| [v4.5 Chinese report PDF](HS-MoE_v4.5_技术研究报告.pdf) | Original Chinese sources are [front](report/v4.5/front.md), [hypotheses](report/v4.5/hypotheses.md), [systems](report/v4.5/systems.md), [protocol](report/v4.5/protocol.md), [literature](report/v4.5/literature.md), and [close](report/v4.5/close.md). |
 | [Changelog](CHANGELOG.md) · [Release notes](RELEASE_NOTES.md) | Changes from v4.4 to v4.5. |
 | [S0 checklist](docs/S0_checklist.en.md) · [中文](docs/S0_checklist.md) | Start with CPU preflight before deciding whether to run the GPU pilot. |
 | [v4.5 data contract](schema/data_contract_v45.json) · [Synthetic example](schema/example_record_v45.json) | Records runs, data and evaluation, execution and cost, and change and recovery as described on page 13. |

@@ -12,7 +12,8 @@ HS-MoE v4.5 is LILINPING's research report and staged experimental protocol for 
 
 ## Files
 
-- [v4.5 report (Chinese, 16 pages)](HS-MoE_v4.5_技术研究报告.pdf) and [Markdown sources](report/v4.5/)
+- [v4.5 technical report (English PDF, 16 pages)](HS-MoE_v4.5_Technical_Report_EN.pdf) and [English Markdown](report/v4.5/technical-report.en.md)
+- [v4.5 original Chinese PDF](HS-MoE_v4.5_技术研究报告.pdf) and [Chinese Markdown sources](report/v4.5/)
 - [Changelog](CHANGELOG.md), [v4.5 schema](schema/data_contract_v45.json), and [synthetic example](schema/example_record_v45.json)
 - [Chinese S0 checklist](docs/S0_checklist.md) and [English S0 checklist](docs/S0_checklist.en.md)
 - [Chinese recheck template](.github/ISSUE_TEMPLATE/criteria_regression.md) and [English recheck template](.github/ISSUE_TEMPLATE/criteria_regression.en.md)

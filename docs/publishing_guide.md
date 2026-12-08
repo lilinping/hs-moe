@@ -1,6 +1,6 @@
 # HS-MoE v4.5 发布指南
 
-[项目首页](../README.md) · [英文首页](../README.en.md) · [v4.5 技术研究报告](../HS-MoE_v4.5_技术研究报告.pdf) · [版本变更](../CHANGELOG.md) · [GitHub Release 说明](../RELEASE_NOTES.md)
+[项目首页](../README.md) · [英文首页](../README.en.md) · [v4.5 英文技术报告](../HS-MoE_v4.5_Technical_Report_EN.pdf) · [版本变更](../CHANGELOG.md) · [GitHub Release 说明](../RELEASE_NOTES.md)
 
 HS-MoE v4.5 发布内容包括研究报告源稿和 PDF、分阶段实验规约、运行数据契约与示例。历史 v4.4 源稿和 PDF 随包保留。对外介绍应明确项目目前处于研究与实验设计阶段，报告中的参数估算、预注册建议门槛和外部实证均需注明来源。
 

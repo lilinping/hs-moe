@@ -10,8 +10,8 @@ LILINPING · 双轨验证与分阶段实验规约
 
 | 文件 | 内容 |
 |---|---|
-| [v4.5 技术研究报告](HS-MoE_v4.5_技术研究报告.pdf) | 中文 PDF，共 16 页。第 12–13 页为预算、统计与数据契约，第 14–15 页为原始文献，第 16 页为验收条件。 |
-| [v4.5 Markdown 源稿](report/v4.5/) | 源文件顺序为 [front](report/v4.5/front.md)、[hypotheses](report/v4.5/hypotheses.md)、[systems](report/v4.5/systems.md)、[protocol](report/v4.5/protocol.md)、[literature](report/v4.5/literature.md)、[close](report/v4.5/close.md)。 |
+| [v4.5 技术研究报告（英文 PDF）](HS-MoE_v4.5_Technical_Report_EN.pdf) · [英文 Markdown](report/v4.5/technical-report.en.md) | 主报告，共 16 页。第 12–13 页为预算、统计与数据契约，第 14–15 页为原始文献，第 16 页为验收条件。 |
+| [v4.5 中文报告 PDF](HS-MoE_v4.5_技术研究报告.pdf) | 中文原稿依次为 [front](report/v4.5/front.md)、[hypotheses](report/v4.5/hypotheses.md)、[systems](report/v4.5/systems.md)、[protocol](report/v4.5/protocol.md)、[literature](report/v4.5/literature.md)、[close](report/v4.5/close.md)。 |
 | [版本变更记录](CHANGELOG.md) · [Release notes](RELEASE_NOTES.md) | v4.4 至 v4.5 的主要变化。 |
 | [S0 起步清单](docs/S0_checklist.md) · [English](docs/S0_checklist.en.md) | 从 CPU 预检开始，再决定是否进入 GPU 先导。 |
 | [v4.5 数据契约](schema/data_contract_v45.json) · [合成示例](schema/example_record_v45.json) | 依据报告第 13 页记录运行、数据与评估、执行与成本、变更与恢复。 |
