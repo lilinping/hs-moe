@@ -5,6 +5,7 @@ authors:
   - alias: LILINPING
 version: v4.5.1
 date-released: "2026-12-09"
+doi: 10.5281/zenodo.24991529
 repository-code: https://github.com/lilinping/hs-moe
 url: https://github.com/lilinping/hs-moe/releases/tag/v4.5.1
 license: CC-BY-SA-4.0

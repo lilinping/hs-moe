@@ -2,6 +2,8 @@
 
 [English](README.en.md)
 
+[![Zenodo v4.5.1 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24991529.svg)](https://doi.org/10.5281/zenodo.24991529)
+
 LILINPING · 双轨验证与分阶段实验规约
 
 v4.5.1 发布包新增中英研究增补、报告索引与证据复核。主报告及其引用沿用 v4.5。[v4.5.1 Release](https://github.com/lilinping/hs-moe/releases/tag/v4.5.1)
@@ -21,7 +23,7 @@ v4.5.1 发布包新增中英研究增补、报告索引与证据复核。主报�
 | [v4.5 数据契约](schema/data_contract_v45.json) · [合成示例](schema/example_record_v45.json) | 依据报告第 13 页记录运行、数据与评估、执行与成本、变更与恢复。 |
 | [v4.4 技术研究报告](HS-MoE_v4.4_技术研究报告.pdf) · [原始源稿](v44_report.md) | v4.4 历史材料。 |
 | [v4.4 数据契约](schema/data_contract_mvp.json) · [历史示例](schema/example_record.json) | v4.4 记录继续使用旧契约校验。旧示例的 revision、哈希、指标和 CPU 折算均为演示值。v4.5 按实际设备占用记账。 |
-| [引用信息](CITATION.cff) · [发布指南](docs/publishing_guide.md) · [English](docs/publishing_guide.en.md) | 唯一署名为 LILINPING。主报告引用 v4.5，增补引用 v4.5.1。v4.5.1 DOI 待归档分配。 |
+| [引用信息](CITATION.cff) · [v4.5.1 BibTeX](HS-MoE-v4.5.1.bib) · [发布指南](docs/publishing_guide.md) · [English](docs/publishing_guide.en.md) | 唯一署名为 LILINPING。主报告引用 v4.5，增补引用 v4.5.1 的[版本 DOI](https://doi.org/10.5281/zenodo.24991529)。 |
 
 ## 验证设计
 

@@ -27,6 +27,6 @@ The original report retains its [v4.5 citation](https://github.com/lilinping/hs-
 - [Chinese recheck template](.github/ISSUE_TEMPLATE/criteria_regression.md) and [English recheck template](.github/ISSUE_TEMPLATE/criteria_regression.en.md)
 - [Archived v4.4 PDF](HS-MoE_v4.4_技术研究报告.pdf) and [original v4.4 source](v44_report.md)
 
-See pages 14–15 of the report for the findings and conditions of the cited studies. The [citation metadata](CITATION.cff) identifies the release and the original report. The v4.5.1 DOI is pending archiving.
+See pages 14–15 of the report for the findings and conditions of the cited studies. The [citation metadata](CITATION.cff) identifies the release and the original report. For the research supplement, use the [v4.5.1 BibTeX](HS-MoE-v4.5.1.bib) and the [Zenodo version DOI](https://doi.org/10.5281/zenodo.24991529).
 
 Licensed under [CC BY-SA 4.0](LICENSE).

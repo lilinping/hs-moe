@@ -2,6 +2,8 @@
 
 [简体中文](README.md)
 
+[![Zenodo v4.5.1 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24991529.svg)](https://doi.org/10.5281/zenodo.24991529)
+
 LILINPING · Dual-Track Validation and Staged Experimental Protocol
 
 Package release v4.5.1 adds a bilingual research supplement, report index, and evidence review. The primary report retains its v4.5 citation. [v4.5.1 release](https://github.com/lilinping/hs-moe/releases/tag/v4.5.1)
@@ -21,7 +23,7 @@ The project has yet to run GPU training or inference. Numbers in the report are 
 | [v4.5 data contract](schema/data_contract_v45.json) · [Synthetic example](schema/example_record_v45.json) | Records runs, data and evaluation, execution and cost, and change and recovery as described on page 13. |
 | [v4.4 research report](HS-MoE_v4.4_技术研究报告.pdf) · [Original source](v44_report.md) | v4.4 archive. |
 | [v4.4 data contract](schema/data_contract_mvp.json) · [Legacy example](schema/example_record.json) | Validate v4.4 records with the legacy contract. The old revisions, hashes, metrics, and CPU conversion are illustrative. v4.5 accounts for actual device usage. |
-| [Citation metadata](CITATION.cff) · [Publishing guide](docs/publishing_guide.en.md) · [中文](docs/publishing_guide.md) | LILINPING is the sole author. Cite v4.5 for the original report and v4.5.1 for the supplement. The v4.5.1 DOI is pending archiving. |
+| [Citation metadata](CITATION.cff) · [v4.5.1 BibTeX](HS-MoE-v4.5.1.bib) · [Publishing guide](docs/publishing_guide.en.md) · [中文](docs/publishing_guide.md) | LILINPING is the sole author. Cite v4.5 for the original report and use the [v4.5.1 version DOI](https://doi.org/10.5281/zenodo.24991529) for the supplement. |
 
 ## Validation design
 
