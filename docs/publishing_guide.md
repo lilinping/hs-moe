@@ -1,15 +1,17 @@
 # HS-MoE v4.5 发布指南
 
-[项目首页](../README.md) · [英文首页](../README.en.md) · [v4.5 英文技术报告](../HS-MoE_v4.5_Technical_Report_EN.pdf) · [版本变更](../CHANGELOG.md) · [GitHub Release 说明](../RELEASE_NOTES.md)
+[English](publishing_guide.en.md) · [项目首页](../README.md) · [报告索引](../report/v4.5/index.md) · [版本变更](../CHANGELOG.md) · [发布说明](../RELEASE_NOTES.md)
 
 HS-MoE v4.5 发布内容包括研究报告源稿和 PDF、分阶段实验规约、运行数据契约与示例。历史 v4.4 源稿和 PDF 随包保留。对外介绍应明确项目目前处于研究与实验设计阶段，报告中的参数估算、预注册建议门槛和外部实证均需注明来源。
+
+v4.5.1 发布包包含研究增补和证据复核。增补实验待执行。主报告沿用 v4.5 引用。[GitHub v4.5.1](https://github.com/lilinping/hs-moe/releases/tag/v4.5.1) · [v4.5](https://github.com/lilinping/hs-moe/releases/tag/v4.5)
 
 ## 本地预检
 
 1. 清点实际文件，并对照 v4.4 清单复核历史报告、许可、双语首页、发布说明、引用元数据、数据契约与示例、双语 S0 清单、发布指南和双语 issue 模板。对名称带 ` (2)` 的文件逐项核对内容，确认内容重复且获得授权后再删除。
 2. 分别用 `jsonschema` 检查 v4.4、v4.5 的 Schema 及对应示例。核对 v4.5 数据契约与报告第 13 页，并保留验证旧记录的入口。
-3. 检查全部 Markdown 相对链接和锚点，包含中英首页互链、报告、Schema、S0 清单和 issue 模板。复核两版报告源文件，确认复制的文件与原件一致。
-4. 逐条访问五篇 arXiv 引用原页，记录可访问性、原题名以及与实际 README 的对应关系。任何差异交由维护者确认。
+3. 检查全部 Markdown 相对链接和锚点，包含中英首页互链、报告、Schema、S0 清单和 issue 模板。逐字节比对两版报告、历史数据契约及已公开的双语 S0 清单。
+4. 逐条访问五篇 arXiv 引用原页，记录可访问性、原题名以及与实际 README 的对应关系。任何差异交由维护者确认。新增文献另记出处、适用范围、反证和实现版本。[证据复核](../report/v4.5/supplement/evidence.md)
 5. 扫描作者、组织与远程地址、模型及 tokenizer revision、DOI 和其他占位内容。实验示例应注明用途。正式署名、仓库地址和运行 revision 使用已确认的真实值。DOI 未分配时保持「待生成」状态。
 
 ## 确认版本与推送
@@ -21,7 +23,8 @@ HS-MoE v4.5 发布内容包括研究报告源稿和 PDF、分阶段实验规约�
 
 ## Zenodo 归档与引用
 
-Zenodo 与 GitHub 仓库的首次绑定由维护者手动完成。启用归档后核对 Zenodo 记录指向实际发布版本，再用已分配的版本 DOI 更新两份 README 的徽章及 BibTeX，并按需同步 CFF。引用整个项目可使用经确认的概念 DOI。
+Zenodo 与 GitHub 仓库的首次绑定由维护者手动完成。启用后，后续 GitHub Release 可触发自动归档。对于已经发布的 v4.5，先查是否已有对应记录。如需单独归档，由维护者在 Zenodo 手动存入现有报告，并记录已发布的 GitHub Release 地址。核对归档文件、作者和版本后，用已分配的版本 DOI 更新双语首页、BibTeX 及对应的 CFF 元数据。引用整个项目可使用经确认的概念 DOI。
+[GitHub 官方绑定指南](https://docs.github.com/en/repositories/archiving-a-github-repository/referencing-and-citing-content) · [Zenodo 仓库开关](https://zenodo.org/account/settings/github/)
 
 ## 复验与传播
 

@@ -1,11 +1,12 @@
 cff-version: 1.2.0
-title: "HS-MoE v4.5: Hierarchical Streaming Mixture-of-Experts"
-message: "Please cite the v4.5 research report when using the experimental protocol or data contract."
+title: "HS-MoE v4.5.1: Technical Report and Research Supplement"
+message: "Cite this release for the research supplement and the preferred v4.5 report for its original protocol or data contract."
 authors:
   - alias: LILINPING
-version: v4.5
-date-released: "2026-12-08"
+version: v4.5.1
+date-released: "2026-12-09"
 repository-code: https://github.com/lilinping/hs-moe
+url: https://github.com/lilinping/hs-moe/releases/tag/v4.5.1
 license: CC-BY-SA-4.0
 keywords:
   - mixture-of-experts
@@ -15,10 +16,10 @@ keywords:
   - temporal-knowledge
   - caching-systems
 abstract: >-
-  A research protocol for dual-track validation of hierarchical streaming
-  mixture-of-experts. The first round budgets up to 48 GPU-hours for engineering
-  triage across the system, neural-computation, and native MoE inference work.
-  The project has yet to run GPU training or inference.
+  A release package for the v4.5 hierarchical streaming mixture-of-experts
+  research report, with a bilingual supplement proposing independent tests of
+  task construction and method evolution in personal workflows. The original
+  first-round GPU budget is 48 GPU-hours. The supplement's experiments are pending.
 preferred-citation:
   type: report
   title: "HS-MoE v4.5: Hierarchical Streaming Mixture-of-Experts"

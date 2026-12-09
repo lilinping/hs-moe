@@ -1,0 +1,19 @@
+{
+  "title": "HS-MoE v4.5.1: Technical Report and Research Supplement",
+  "upload_type": "publication",
+  "publication_type": "report",
+  "description": "<p>HS-MoE v4.5.1 archives LILINPING's primary English technical report, its original Chinese edition, the data contracts, and a bilingual research supplement for independently testing task construction and method evolution. The supplement specifies a six-domain, four-week personal study with paired replay. Experiments described in the supplement are pending.</p>",
+  "creators": [
+    {
+      "name": "LILINPING"
+    }
+  ],
+  "license": "CC-BY-SA-4.0",
+  "keywords": [
+    "mixture of experts",
+    "experimental design",
+    "AI agents",
+    "task construction",
+    "method evolution"
+  ]
+}

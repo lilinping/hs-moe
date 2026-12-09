@@ -4,6 +4,8 @@
 
 LILINPING · Dual-Track Validation and Staged Experimental Protocol
 
+Package release v4.5.1 adds a bilingual research supplement, report index, and evidence review. The primary report retains its v4.5 citation. [v4.5.1 release](https://github.com/lilinping/hs-moe/releases/tag/v4.5.1)
+
 The project has yet to run GPU training or inference. Numbers in the report are parameter estimates, proposed preregistration thresholds, or attributed results from external studies. The 48 GPU·h cap covers first-round engineering triage. Confirmatory experiments use a new sealed evaluation set, power analysis, and a separate budget.
 
 ## Report and release materials
@@ -12,12 +14,14 @@ The project has yet to run GPU training or inference. Numbers in the report are 
 |---|---|
 | [v4.5 technical report (English PDF)](HS-MoE_v4.5_Technical_Report_EN.pdf) · [English Markdown](report/v4.5/technical-report.en.md) | Primary edition, 16 pages. Pages 12–13 cover budget, statistics, and the data contract. Pages 14–15 cover primary literature. Page 16 lists acceptance criteria. |
 | [v4.5 Chinese report PDF](HS-MoE_v4.5_技术研究报告.pdf) | Original Chinese sources are [front](report/v4.5/front.md), [hypotheses](report/v4.5/hypotheses.md), [systems](report/v4.5/systems.md), [protocol](report/v4.5/protocol.md), [literature](report/v4.5/literature.md), and [close](report/v4.5/close.md). |
-| [Changelog](CHANGELOG.md) · [Release notes](RELEASE_NOTES.md) | Changes from v4.4 to v4.5. |
+| [Report index and clarifications](report/v4.5/index.md) | H1c slot counts, the first-round budget, and links to the corresponding report sections. |
+| [English research supplement](report/v4.5/supplement/research.en.md) · [中文](report/v4.5/supplement/research.zh.md) · [Evidence review](report/v4.5/supplement/evidence.md) | Protocol for independent tests of the central task constructor and method evolution across six domains, using a four-week longitudinal study and five budget-matched arms in paired replay. The experiments are pending. |
+| [Changelog](CHANGELOG.md) · [Release notes](RELEASE_NOTES.md) | Changes in package release v4.5.1 and previous releases. |
 | [S0 checklist](docs/S0_checklist.en.md) · [中文](docs/S0_checklist.md) | Start with CPU preflight before deciding whether to run the GPU pilot. |
 | [v4.5 data contract](schema/data_contract_v45.json) · [Synthetic example](schema/example_record_v45.json) | Records runs, data and evaluation, execution and cost, and change and recovery as described on page 13. |
 | [v4.4 research report](HS-MoE_v4.4_技术研究报告.pdf) · [Original source](v44_report.md) | v4.4 archive. |
 | [v4.4 data contract](schema/data_contract_mvp.json) · [Legacy example](schema/example_record.json) | Validate v4.4 records with the legacy contract. The old revisions, hashes, metrics, and CPU conversion are illustrative. v4.5 accounts for actual device usage. |
-| [Citation metadata](CITATION.cff) · [Publishing guide (Chinese)](docs/publishing_guide.md) | LILINPING is the sole author. A DOI is pending release archiving. |
+| [Citation metadata](CITATION.cff) · [Publishing guide](docs/publishing_guide.en.md) · [中文](docs/publishing_guide.md) | LILINPING is the sole author. Cite v4.5 for the original report and v4.5.1 for the supplement. The v4.5.1 DOI is pending archiving. |
 
 ## Validation design
 

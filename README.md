@@ -4,6 +4,8 @@
 
 LILINPING · 双轨验证与分阶段实验规约
 
+v4.5.1 发布包新增中英研究增补、报告索引与证据复核。主报告及其引用沿用 v4.5。[v4.5.1 Release](https://github.com/lilinping/hs-moe/releases/tag/v4.5.1)
+
 项目尚无真实 GPU 训练或推理结果。报告中的数字分别来自参数估算、预注册建议门槛和注明来源的外部实验。48 GPU·h 是首轮工程粗筛上限。确认性试验使用新密封集，并单独做功效分析和预算。
 
 ## 报告与发布材料
@@ -12,12 +14,14 @@ LILINPING · 双轨验证与分阶段实验规约
 |---|---|
 | [v4.5 技术研究报告（英文 PDF）](HS-MoE_v4.5_Technical_Report_EN.pdf) · [英文 Markdown](report/v4.5/technical-report.en.md) | 主报告，共 16 页。第 12–13 页为预算、统计与数据契约，第 14–15 页为原始文献，第 16 页为验收条件。 |
 | [v4.5 中文报告 PDF](HS-MoE_v4.5_技术研究报告.pdf) | 中文原稿依次为 [front](report/v4.5/front.md)、[hypotheses](report/v4.5/hypotheses.md)、[systems](report/v4.5/systems.md)、[protocol](report/v4.5/protocol.md)、[literature](report/v4.5/literature.md)、[close](report/v4.5/close.md)。 |
-| [版本变更记录](CHANGELOG.md) · [Release notes](RELEASE_NOTES.md) | v4.4 至 v4.5 的主要变化。 |
+| [报告索引与勘补](report/v4.5/index.md) | H1c 槽位口径、首轮预算及对应的报告章节。 |
+| [英文研究增补](report/v4.5/supplement/research.en.md) · [中文](report/v4.5/supplement/research.zh.md) · [证据复核](report/v4.5/supplement/evidence.md) | 独立检验中央构造器和方法演化，涵盖六领域、四周纵向观察和五组等工具预算的配对回放。实验待执行。 |
+| [版本变更记录](CHANGELOG.md) · [Release notes](RELEASE_NOTES.md) | v4.5.1 发布包及历史版本的变更。 |
 | [S0 起步清单](docs/S0_checklist.md) · [English](docs/S0_checklist.en.md) | 从 CPU 预检开始，再决定是否进入 GPU 先导。 |
 | [v4.5 数据契约](schema/data_contract_v45.json) · [合成示例](schema/example_record_v45.json) | 依据报告第 13 页记录运行、数据与评估、执行与成本、变更与恢复。 |
 | [v4.4 技术研究报告](HS-MoE_v4.4_技术研究报告.pdf) · [原始源稿](v44_report.md) | v4.4 历史材料。 |
 | [v4.4 数据契约](schema/data_contract_mvp.json) · [历史示例](schema/example_record.json) | v4.4 记录继续使用旧契约校验。旧示例的 revision、哈希、指标和 CPU 折算均为演示值。v4.5 按实际设备占用记账。 |
-| [引用信息](CITATION.cff) · [发布指南](docs/publishing_guide.md) | 唯一署名为 LILINPING。DOI 待发布归档后生成。 |
+| [引用信息](CITATION.cff) · [发布指南](docs/publishing_guide.md) · [English](docs/publishing_guide.en.md) | 唯一署名为 LILINPING。主报告引用 v4.5，增补引用 v4.5.1。v4.5.1 DOI 待归档分配。 |
 
 ## 验证设计
 

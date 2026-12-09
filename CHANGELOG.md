@@ -1,5 +1,11 @@
 # HS-MoE 版本变更记录
 
+## v4.5.1（2026-12-09）
+
+- Added a bilingual report index with the H1c slot count and first-round budget. 新增双语报告索引，明确 H1c 槽位与首轮预算口径。[Report index / 报告索引](report/v4.5/index.md)
+- Added English and Chinese protocols for independently testing the central task constructor and method evolution, plus a review of primary studies and implementations. 新增两项独立假设的双语试验规约，记录六领域、四周纵向观察、五组同预算配对回放与外部能力归因。候选实验待执行。[English](report/v4.5/supplement/research.en.md) · [中文](report/v4.5/supplement/research.zh.md) · [Evidence / 证据](report/v4.5/supplement/evidence.md)
+- Updated the bilingual entry pages and publishing guide with access to the supplement and the current citation. 更新双语首页和发布指南，提供增补入口和已公开的 v4.5 引用。[English](docs/publishing_guide.en.md) · [中文](docs/publishing_guide.md)
+
 ## v4.5（2026-12-08）
 
 本版延续 v4.4 的双轨与双锚点设计，更新了首轮实验规约。项目尚无真实 GPU 训练或推理结果。确认性门槛、参数估算和外部论文结果均以 [v4.5 技术研究报告](HS-MoE_v4.5_技术研究报告.pdf) 为准。

@@ -1,0 +1,45 @@
+# Primary evidence review / 原始证据复核
+
+[English supplement](research.en.md) · [中文增补](research.zh.md) · [Report index](../index.md)
+
+Sources were checked on 2026-12-09. Results below describe the cited study or implementation. The research supplement sets independent acceptance criteria for HS-MoE personal workflows. 查询截至 2026-12-09。以下结果与实现限定在各自设置内，个人工作流对照独立验收。
+
+## Application-level studies / 应用层研究
+
+| Original source | Observation and boundary / 观察与边界 |
+| --- | --- |
+| [SkillsBench v4](https://arxiv.org/abs/2602.12670v4), June 2026 | In the authors' 87-task, 18-configuration aggregate, curated skills increased pass rate from 33.9% to 50.5%, with variation by configuration. This is evidence for matched skill tests and selective context. The benchmark does not estimate the cost of personal skill acquisition or the effect of updating a skill library over four weeks. / 87 个任务、18 个模型与框架组合中，人工选择技能组平均由 33.9% 到 50.5%，效果随组合变化。支持同题对照与控制上下文注入。个人习得成本和四周方法迭代需另测。 |
+| [Agent Workflow Memory](https://arxiv.org/abs/2409.07429) | Induces and retrieves reusable workflows on Mind2Web and WebArena. The abstract's +24.6% and +51.1% are relative success changes against its respective baselines. Use its setting to motivate a held-out task-family split, with a separate test of transfer beyond web tasks. / 从 Web 任务诱导并检索复用流程，两个百分数是相对提升。激励按任务族隔离与另测跨领域迁移。 |
+| [Voyager](https://arxiv.org/abs/2305.16291) | Uses an executable skill library and feedback in Minecraft with black-box GPT-4 queries. The environment enables testing given closed-world observations and actions. This evidence pertains to the game and its evaluation. / 在 Minecraft 中使用 GPT-4 调用、可执行技能库与反馈。适用于其游戏与评估设置。 |
+| [SWE-agent](https://arxiv.org/abs/2405.15793) | The interface changes repository navigation, editing, and testing behavior. A harness is a treatment when comparing models. Separate the tool interface and budget from the requested model version in each replay. / 代理计算机接口会改变导航、编辑和测试表现。模型对照中须明确工具接口和预算。 |
+| [Agentless](https://arxiv.org/abs/2407.01489) | Localization, patch generation, and validation form a simpler competitor on SWE-bench Lite. Exact costs and scores depend on the benchmark and settings. Keep a fixed-workflow control to test whether central planning pays its overhead. / 以定位、生成补丁和验证构成简单竞争方案，费用和结果依赖任务设置。固定工作流用于检验构造开销是否值得。 |
+| [RouteLLM](https://arxiv.org/abs/2406.18665) | Preference-trained weak/strong routing can lower model bills on the reported benchmarks. This does not measure operator time or maintenance. Measure a learned router only after the fixed-model comparisons. / 偏好训练的强弱模型路由在报告基准中可降低调用费。人时与维护成本独立测量，学习路由放在固定模型对照之后。 |
+| [Terminal-Bench 2.0](https://arxiv.org/abs/2601.11868), 2026 | Uses 89 task-specific terminal environments, human solutions and tests. It motivates fixture resets and independent scoring for command-line work. Video, games and other deliverables also need their own rubrics. / 89 项独立终端环境及参考解和测试支持环境重置与独立验收，视频、游戏等仍需要领域规约。 |
+| [METR early-2025 randomized study](https://arxiv.org/abs/2507.09089) · [February 2026 follow-up](https://metr.org/blog/2026-02-24-uplift-update/) | The early study observed 19% longer completion times for experienced open-source developers on their own tasks. The follow-up reports highly uncertain speedup estimates and identifies selection and concurrency-measurement problems. Both motivate recording rejected cases, rework, supervised minutes and elapsed time alongside benchmark success. / 初期样本用 AI 完成时间长 19%。后续研究的估计高度不确定，作者指出入组选偏和并行任务计时问题。须记拒绝入组、返工、监督及墙钟时间。 |
+
+## GitHub implementation checks / GitHub 实现核验
+
+Read-only checks pinned paths and repository licenses at the listed commits. Repository license metadata does not establish rights to third-party datasets, dependencies or task inputs. Implementations were inspected, with executions left for the experiment project. 只读核对固定提交和仓库许可。素材及依赖单独复核，实际运行留给实验项目。
+
+| Repository snapshot and license | Checked implementation and experimental role / 实现与角色 |
+| --- | --- |
+| [mini-SWE-agent loop](https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/agents/default.py#L88-L157), MIT | The agent queries the model, checks call, cost and time limits, and forwards actions to an injected environment. The native caps complement the common external budget. Eligible A3 fixtures require the common adapter to enforce tool permissions. / 运行循环含调用、费用与时间控制，动作交给注入环境。A3 仍需公共适配器强制权限与额度。 |
+| [SWE-agent runner](https://github.com/SWE-agent/SWE-agent/blob/3ea751c087f32b16e039a2233dd6eefecef325d5/sweagent/agent/agents.py#L149-L195), MIT | Separate default, shell and retry agent configuration classes make the harness settings relevant to fair comparison. / 默认、Shell 与重试配置分开，比较时应固定框架配置。 |
+| [LangGraph StateGraph](https://github.com/langchain-ai/langgraph/blob/07eb85e580a8cb5611dd9a87672a84a9bb6cb39d/libs/langgraph/langgraph/graph/state.py#L135-L149), MIT | A state graph builder compiles typed state transitions into an executable graph. Reference for an explicit fixed workflow. It does not provide an outcome for automatic construction or evolution. / 共享状态与状态转换可编译为工作流，可作为固定流程参照。 |
+| [Voyager SkillManager](https://github.com/MineDojo/Voyager/blob/55e45a880755d0c8c66ca7fb5fe7962ac8974f89/voyager/agents/skill.py#L61-L127), MIT | Saves executable skills, versions duplicate filenames, updates the active lookup and retrieves code by vector similarity. Admission, license review, and regression gating for personal workflows are separate requirements in the supplement. / 保存可执行技能、处理同名版本、更新查找并相似检索。个人方法库另有许可、准入与回归。 |
+| [SkillWeaver implementation README](https://github.com/OSU-NLP-Group/SkillWeaver/blob/f2a63d65d0f6ff46ac30e817cede8797f8f25b97/README.md#L150-L180), MIT | Exposes WebArena website evaluation and intent-template selection. Useful as a scope-specific comparison for exploration and synthesis. Applicability to non-web workflows remains untested here. / 提供 WebArena 环境及意图模版任务选择，可用于网页探索与合成参照。 |
+| [SkillsBench repository](https://github.com/benchflow-ai/skillsbench/tree/e92b502adf8b304b40fef0ef0471d32ba63be793), Apache-2.0 | Repository documents task evaluation with curated skills and verifiers. Use the paper's frozen evaluation for quantitative comparisons and check individual task inputs before importing them. / 仓库给出技能基准及验证器，定量采用论文所对应的评估版本，导入单项素材前复核权属。 |
+
+## v4.5 citation recheck / v4.5 旧引用复核
+
+All five original arXiv abstract pages and all five full-text endpoints used by v4.5 returned HTTP 200. Both README reference rows retain their historical wording. The English and Chinese report carry the more specific evidence scopes summarized below. / 五个原摘要页及五个报告固定版全文入口均返回 HTTP 200。两份 README 保留历史行，以下按 v4.5 报告列证据限定。
+
+| README reference | Official title and report version | Reading note / 阅读限定 |
+| --- | --- | --- |
+| BAR ([2604.18473](https://arxiv.org/abs/2604.18473)) | [Train Separately, Merge Together: Modular Post-Training with Mixture-of-Experts, v2](https://arxiv.org/html/2604.18473v2) | First posted April 2026. Selective unfreezing is supported in tested configurations. / 4 月首发，按所测配置理解选择性解冻。 |
+| MaskCoFT ([2609.34077](https://arxiv.org/abs/2609.34077)) | [MaskCoFT: Masked Co-Adaptive Fine-Tuning for Memory-Efficient MoE Inference, v2](https://arxiv.org/html/2609.34077v2) | Number of expert reads, offload latency and task accuracy require separate comparisons. / 专家读取、卸载延迟和任务分数分列。 |
+| Bevy ([2611.04794](https://arxiv.org/abs/2611.04794)) | [Accelerating Offloading-Based MoE Inference by Interleaving Concurrent Requests, v1](https://arxiv.org/html/2611.04794v1) | At about 30% cache, predictive prefetch alone often improved on the no-prefetch baseline. Their combined experiment measured reduced throughput at 2 and 4 concurrent requests and roughly equal throughput from 8. / 约 30% 缓存下预测预取单独常有收益，叠加实验并发 2、4 吞吐下降，从 8 起大致持平。 |
+| Stale-Document Poisoning ([2609.31342](https://arxiv.org/abs/2609.31342)) | [Stale-Document Poisoning: When Outdated Retrieval Overrides Correct Model Answers, v1](https://arxiv.org/html/2609.31342v1) | Measures answer flipping under stale evidence. Dual-time filtering, explicit invalidation notices and false training triggers are separate HS-MoE interventions and endpoints. / 支持过时检索会改写答案，双时态过滤、失效提示与误训触发需单独检验。 |
+| EMO ([2605.06663](https://arxiv.org/abs/2605.06663)) | [EMO: Pretraining Mixture of Experts for Emergent Modularity, v2](https://arxiv.org/html/2605.06663v2) | First posted in May 2026. The pool restriction is learned during pretraining at the reported scale. / 5 月首发，候选池来自所述规模的预训练。 |
+
+The later v4.5 [PureLoRA+ v1](https://arxiv.org/html/2612.00077v1) citation also resolved to its original text. The report identifies competing independent and joint variants whose relative results differ across settings. BAR and EMO first-posted dates contradict the archived v4.4 description of all five works as second-half 2026 papers. Historical descriptions remain available for inspection. / v4.5 另引的 PureLoRA+ 固定版可访问。独立与联合方案随比较设置存在不同结果。BAR、EMO 的初版日期与 v4.4 将五篇统称为「2026 年下半年」存在出入，历史措辞随档可查。

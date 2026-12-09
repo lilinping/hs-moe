@@ -1,6 +1,14 @@
-# HS-MoE v4.5 release notes
+# HS-MoE v4.5.1 release notes
 
-HS-MoE v4.5 is LILINPING's research report and staged experimental protocol for validating a hierarchical streaming mixture-of-experts design. The project has yet to run GPU training or inference. The first-round budget covers engineering triage. Confirmatory runs use a new sealed evaluation set, power analysis, and a separate budget.
+HS-MoE v4.5.1 adds a bilingual research supplement and evidence review to LILINPING's v4.5 research report and staged experimental protocol for validating a hierarchical streaming mixture-of-experts design. The project has yet to run GPU training or inference. The first-round budget covers engineering triage. Confirmatory runs use a new sealed evaluation set, power analysis, and a separate budget.
+
+## Added in v4.5.1
+
+- The [report index and clarifications](report/v4.5/index.md) map the English and Chinese editions to the H1c eight-slot design and the original first-round budget.
+- The [English research supplement](report/v4.5/supplement/research.en.md) and [Chinese edition](report/v4.5/supplement/research.zh.md) propose independent tests of the central task constructor and method evolution, with five budget-matched arms across six domains, a four-week personal study, and paired replay. They track human effort, all-in costs, and reliance on external capabilities. The experiments are pending.
+- The [evidence review](report/v4.5/supplement/evidence.md) records primary sources, counterevidence, pinned implementations, and the verification of the five historical arXiv entries.
+
+The original report retains its [v4.5 citation](https://github.com/lilinping/hs-moe/releases/tag/v4.5). Cite v4.5.1 when referring to the research supplement.
 
 ## Changes since v4.4
 
@@ -13,12 +21,12 @@ HS-MoE v4.5 is LILINPING's research report and staged experimental protocol for 
 ## Files
 
 - [v4.5 technical report (English PDF, 16 pages)](HS-MoE_v4.5_Technical_Report_EN.pdf) and [English Markdown](report/v4.5/technical-report.en.md)
-- [v4.5 original Chinese PDF](HS-MoE_v4.5_技术研究报告.pdf) and [Chinese Markdown sources](report/v4.5/)
+- [v4.5 original Chinese PDF](HS-MoE_v4.5_技术研究报告.pdf) and [Chinese source index](report/v4.5/index.md)
 - [Changelog](CHANGELOG.md), [v4.5 schema](schema/data_contract_v45.json), and [synthetic example](schema/example_record_v45.json)
 - [Chinese S0 checklist](docs/S0_checklist.md) and [English S0 checklist](docs/S0_checklist.en.md)
 - [Chinese recheck template](.github/ISSUE_TEMPLATE/criteria_regression.md) and [English recheck template](.github/ISSUE_TEMPLATE/criteria_regression.en.md)
 - [Archived v4.4 PDF](HS-MoE_v4.4_技术研究报告.pdf) and [original v4.4 source](v44_report.md)
 
-See pages 14–15 of the report for the findings and conditions of the cited studies. The [citation metadata](CITATION.cff) identifies the author and version. A DOI is pending release archiving.
+See pages 14–15 of the report for the findings and conditions of the cited studies. The [citation metadata](CITATION.cff) identifies the release and the original report. The v4.5.1 DOI is pending archiving.
 
 Licensed under [CC BY-SA 4.0](LICENSE).
