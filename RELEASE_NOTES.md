@@ -1,4 +1,14 @@
-# HS-MoE v4.5.1 release notes
+# HS-MoE release notes
+
+## Record checks 2026-12-31
+
+Repository tag `checks-2026-12-31` adds an offline [record checker](schema/check_records.py) and [bilingual instructions](README.md). The checker validates the v4.4 and v4.5 examples against their respective Draft 2020-12 schemas. Relabeling the H4 fixture as a run flags five missing values. An invalid time or a passing result with no primary metric also fails validation.
+
+This snapshot covers data entry and validation. The v4.5 report, v4.5.1 research supplement, original schemas and DOI remain unchanged. Cite the version of the research you used and link the exact checker revision separately. No GPU experiment was conducted.
+
+[中文使用说明](README.zh-CN.md) · 本次是仓内校验工具快照，保留原报告与引用。样例通过只代表数据结构符合规约。
+
+## HS-MoE v4.5.1 release notes
 
 HS-MoE v4.5.1 adds a bilingual research supplement and evidence review to LILINPING's v4.5 research report and staged experimental protocol for validating a hierarchical streaming mixture-of-experts design. The project has yet to run GPU training or inference. The first-round budget covers engineering triage. Confirmatory runs use a new sealed evaluation set, power analysis, and a separate budget.
 

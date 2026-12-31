@@ -1,5 +1,11 @@
 # HS-MoE 版本变更记录
 
+## 2026-12-31 · Repository snapshot
+
+[Record checks](schema/check_records.py) validate both example formats and show why relabeling the example as a run fails. [Notes](RELEASE_NOTES.md#record-checks-2026-12-31)
+
+[记录校验](schema/check_records.py)覆盖两版数据契约，并演示合成样例改成正式记录后缺失的五项信息。既有论文、实验状态和 v4.5.1 的引用信息均保留。
+
 ## v4.5.1（2026-12-09）
 
 - Added a bilingual report index with the H1c slot count and first-round budget. 新增双语报告索引，明确 H1c 槽位与首轮预算口径。[Report index / 报告索引](report/v4.5/index.md)

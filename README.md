@@ -4,15 +4,23 @@
 
 [![Zenodo v4.5.1 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24991529.svg)](https://doi.org/10.5281/zenodo.24991529)
 
-**Can a retrieval system answer a question about Monday using only evidence available on Monday?** Suppose a correction arrives on Wednesday and applies retroactively. The answer can depend on both the date in the question and when the correction became visible.
+**Can you tell whether a research record contains experimental evidence?** HS-MoE gives researchers a protocol for comparing retrieval, expert routing and inference costs. Check one record before comparing models. The [H4 example](schema/example_record_v45.json) passes its schema as a synthetic fixture. Change only its label to a real run and the check flags **five missing values**.
 
-HS-MoE gives researchers a protocol for testing questions like this across retrieval, expert routing and inference. Start with a hypothesis and a control. The deliverables are a paired comparison plan, a run record and a decision about whether the evidence supports the claim.
+Try it at the repository root with Python 3.11 or later on macOS or Linux. The [checker](schema/check_records.py) works offline after installing the validator. On Windows, use `.venv\Scripts\python.exe` in place of `.venv/bin/python`.
 
-**Research status** · The project has yet to run GPU training or inference. This repository contains the v4.5 report, a data contract and a v4.5.1 research supplement. Proposed thresholds, estimates and results attributed to other studies must stay separate from project measurements.
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install 'jsonschema[format-nongpl]>=4.18,<5'
+.venv/bin/python schema/check_records.py
+```
+
+Look for `NOT_RUN None` and `Relabeled run rejected on 5 fields`. A real run would need a code revision, a data snapshot and hash, a license and authorization. The example stays unchanged on disk. Use `.venv/bin/python schema/check_records.py my_record.json` to check a local v4.5 record. Add `--legacy` for v4.4.
+
+**Research status.** The [repository snapshot](RELEASE_NOTES.md#record-checks-2026-12-31) adds record validation to the v4.5 protocol and v4.5.1 supplement. A matching schema only establishes structure. The project has yet to run GPU training or inference. Thresholds, estimates and other studies’ findings remain separate from project measurements.
 
 ## Read a run record without a GPU
 
-From the repository root, use Python 3 to inspect the [synthetic H4 example](schema/example_record_v45.json) against the [v4.5 contract](schema/data_contract_v45.json).
+For a quick inspection without installing dependencies, use Python 3 at the repository root to read the [synthetic H4 example](schema/example_record_v45.json) against the [v4.5 contract](schema/data_contract_v45.json).
 
 ```sh
 python3 -IBS - <<'PY'
@@ -42,7 +50,7 @@ The example contains the required top-level fields and declares the expected pro
 2. Follow the [S0 checklist](docs/S0_checklist.en.md). Pin the data, model and code revisions, permissions, paired seeds or other replication units, minimum scope and stopping rules.
 3. Record outcomes, failures, missing runs and right-censored costs. Use the [recheck template](.github/ISSUE_TEMPLATE/criteria_regression.en.md) for a reproducible disagreement.
 
-For the Monday example, H4 first filters by permission, then checks the fact's effective time and the evidence visibility cutoff. With a Monday cutoff, the Wednesday correction must stay hidden. With a later cutoff, it may be eligible for the same Monday question. A permission violation or a leak from the future is a hard failure.
+Suppose a correction about Monday arrives on Wednesday. Can a retrieval system answer a question using only what was visible on Monday? H4 first filters by permission, then checks the fact's effective time and the evidence visibility cutoff. With a Monday cutoff, the Wednesday correction must stay hidden. With a later cutoff, it may be eligible for the same Monday question. A permission violation or a leak from the future is a hard failure.
 
 ## Validation design
 

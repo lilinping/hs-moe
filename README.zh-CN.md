@@ -4,15 +4,23 @@
 
 [![Zenodo v4.5.1 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24991529.svg)](https://doi.org/10.5281/zenodo.24991529)
 
-**如果只允许使用周一已经能看到的证据，检索系统能答对周一的问题吗？** 假设周三才收到一份更正，内容追溯到周一。问题问的是哪一天、回答时允许看到哪一天的材料，都会影响判断。
+**拿到一份研究记录，怎么判断它能不能作为实验结果？** HS-MoE 提供检索、专家路由和推理开销的对照实验规约。比较模型前，可以先查一份记录是否具备必要的实验信息。[H4 样例](schema/example_record_v45.json)作为合成示例可以通过校验。只把它改成正式运行记录，就会发现**缺少 5 项信息**。
 
-HS-MoE 为检索、专家路由和推理研究提供实验规约。从一项假设及其对照出发，写出配对实验计划、运行记录和证据能否支持主张的判断。
+在 macOS 或 Linux 上，从仓库根目录用 Python 3.11 或更高版本运行。装好依赖后，[校验程序](schema/check_records.py)可以离线使用。Windows 用户把 `.venv/bin/python` 换成 `.venv\Scripts\python.exe`。
 
-**研究进度** · 本项目尚未执行 GPU 训练或推理。仓库提供 v4.5 主报告、数据契约和 v4.5.1 研究增补。拟定阈值、估算和外部研究结果须与本项目实测分开报告。
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install 'jsonschema[format-nongpl]>=4.18,<5'
+.venv/bin/python schema/check_records.py
+```
+
+程序会输出 `NOT_RUN None` 和 `Relabeled run rejected on 5 fields`。正式运行需要代码版本、数据快照、数据摘要、许可和授权。演示只改内存副本。用 `.venv/bin/python schema/check_records.py my_record.json` 可以检查自己的 v4.5 记录。旧版 v4.4 记录加 `--legacy`。
+
+**研究进度。** [仓内快照](RELEASE_NOTES.md#record-checks-2026-12-31)为 v4.5 规约和 v4.5.1 增补提供记录校验。通过校验只说明结构符合要求。本项目尚未执行 GPU 训练或推理，拟定阈值、估算和外部研究结果仍需和项目实测分开。
 
 ## 不用 GPU，先读懂一份记录
 
-在仓库根目录用 Python 3 对照 [v4.5 契约](schema/data_contract_v45.json)，检查 [H4 合成示例](schema/example_record_v45.json)。
+如果只想快速查看，无需安装依赖。在仓库根目录用 Python 3 对照 [v4.5 契约](schema/data_contract_v45.json)，检查 [H4 合成示例](schema/example_record_v45.json)。
 
 ```sh
 python3 -IBS - <<'PY'
@@ -42,7 +50,7 @@ NOT_RUN None
 2. 按 [S0 清单](docs/S0_checklist.md) 固定数据、模型与代码版本、权限、配对种子或其他重复单元、最小执行范围和停止规则。
 3. 记录结果、失败、缺跑和右删失成本。可复现的分歧用[复核模板](.github/ISSUE_TEMPLATE/criteria_regression.md)说明。
 
-以周一的问题为例，H4 先过滤权限，再检查事实的适用时点和证据的可见截止时点。截止周一时，系统必须排除周三的更正。如果截止日期推迟，回答同一个周一的问题就可能用上这份更正。越权或泄漏未来信息都直接判失败。
+假设周三才收到一份追溯到周一的更正。如果只允许看周一已有的证据，系统能答对周一的问题吗？H4 先过滤权限，再检查事实的适用时点和证据的可见截止时点。截止周一时，系统必须排除周三的更正。如果截止日期推迟，回答同一个周一的问题就可能用上这份更正。越权或泄漏未来信息都直接判失败。
 
 ## 验证设计
 
