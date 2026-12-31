@@ -1,10 +1,18 @@
 # HS-MoE v4.5 · Hierarchical Streaming Mixture-of-Experts
 
-[简体中文](README.zh-CN.md) · [Research guide](README.en.md) · [Report index](report/v4.5/index.md) · [CPU preflight](docs/S0_checklist.en.md) · [v4.5.1 release](https://github.com/lilinping/hs-moe/releases/tag/v4.5.1)
+**HS-MoE is a research project on lowering the cost of AI without sacrificing answer quality.** It provides a technical report, controlled experiment designs and checks for the data behind a result.
 
-[![Zenodo v4.5.1 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24991529.svg)](https://doi.org/10.5281/zenodo.24991529)
+[简体中文](README.zh-CN.md) · [Technical report (PDF)](HS-MoE_v4.5_Technical_Report_EN.pdf) · [Report index](report/v4.5/index.md) · [Research guide](README.en.md) · [CPU preflight](docs/S0_checklist.en.md)
 
-**HS-MoE gives researchers an experiment plan to test whether AI can do the same work at lower total cost without sacrificing quality.** The plan separates two questions. Can a system reuse verified results instead of repeating work? Is it more efficient for a model to pick a group and then a specialist in that group than to choose directly from all experts?
+| Research question | How the experiment tests it |
+| --- | --- |
+| Can the system reuse prior answers without repeating stale facts? | Compare retrieval methods on the same questions, including corrections and facts that only became available later. |
+| Could a model spend less work choosing the right experts? | Compare choosing a group and then a specialist with choosing directly from all experts at equal capacity. |
+| Does a cheaper run still deliver the same quality? | Match budgets, record failed attempts and measure quality alongside compute and inference costs. |
+
+**Research status** — The current release documents how to run and audit the experiments. GPU training and inference results are pending.
+
+[Archived report and supplement on Zenodo](https://doi.org/10.5281/zenodo.24991529) · [v4.5.1 release](https://github.com/lilinping/hs-moe/releases/tag/v4.5.1)
 
 **Example of a record check.** The [H4 example](schema/example_record_v45.json) passes as a synthetic record. Change only its label to a real run and the checker flags **five missing values**. This checks the record’s structure. GPU training and inference experiments are still pending, so the project has no measured cost or quality gains to report.
 
