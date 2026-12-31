@@ -1,6 +1,6 @@
 # HS-MoE v4.5 · Hierarchical Streaming Mixture-of-Experts
 
-[简体中文](README.zh-CN.md)
+[Current overview and sample run record](README.md) · [简体中文](README.zh-CN.md)
 
 [![Zenodo v4.5.1 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24991529.svg)](https://doi.org/10.5281/zenodo.24991529)
 
