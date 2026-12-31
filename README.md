@@ -4,7 +4,9 @@
 
 [![Zenodo v4.5.1 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24991529.svg)](https://doi.org/10.5281/zenodo.24991529)
 
-**Can you tell whether a research record contains experimental evidence?** HS-MoE gives researchers a protocol for comparing retrieval, expert routing and inference costs. Check one record before comparing models. The [H4 example](schema/example_record_v45.json) passes its schema as a synthetic fixture. Change only its label to a real run and the check flags **five missing values**.
+**HS-MoE gives researchers an experiment plan to test whether AI can do the same work at lower total cost without sacrificing quality.** The plan separates two questions. Can a system reuse verified results instead of repeating work? Is it more efficient for a model to pick a group and then a specialist in that group than to choose directly from all experts?
+
+**Example of a record check.** The [H4 example](schema/example_record_v45.json) passes as a synthetic record. Change only its label to a real run and the checker flags **five missing values**. This checks the record’s structure. GPU training and inference experiments are still pending, so the project has no measured cost or quality gains to report.
 
 Try it at the repository root with Python 3.11 or later on macOS or Linux. The [checker](schema/check_records.py) works offline after installing the validator. On Windows, use `.venv\Scripts\python.exe` in place of `.venv/bin/python`.
 
@@ -16,7 +18,7 @@ python3 -m venv .venv
 
 Look for `NOT_RUN None` and `Relabeled run rejected on 5 fields`. A real run would need a code revision, a data snapshot and hash, a license and authorization. The example stays unchanged on disk. Use `.venv/bin/python schema/check_records.py my_record.json` to check a local v4.5 record. Add `--legacy` for v4.4.
 
-**Research status.** The [repository snapshot](RELEASE_NOTES.md#record-checks-2026-12-31) adds record validation to the v4.5 protocol and v4.5.1 supplement. A matching schema only establishes structure. The project has yet to run GPU training or inference. Thresholds, estimates and other studies’ findings remain separate from project measurements.
+**Research status.** The [repository snapshot](RELEASE_NOTES.md#record-checks-2026-12-31) adds record validation to the v4.5 protocol and v4.5.1 supplement. Use the protocol’s thresholds to plan a test. Keep estimates and findings from other studies separate from your measurements.
 
 ## Read a run record without a GPU
 

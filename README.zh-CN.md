@@ -4,7 +4,9 @@
 
 [![Zenodo v4.5.1 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24991529.svg)](https://doi.org/10.5281/zenodo.24991529)
 
-**拿到一份研究记录，怎么判断它能不能作为实验结果？** HS-MoE 提供检索、专家路由和推理开销的对照实验规约。比较模型前，可以先查一份记录是否具备必要的实验信息。[H4 样例](schema/example_record_v45.json)作为合成示例可以通过校验。只把它改成正式运行记录，就会发现**缺少 5 项信息**。
+**HS-MoE 为研究者提供一套实验方案，用来检验 AI 能否在不降低质量的前提下，以更低的总成本完成同样的任务。** 方案把两个问题分开验证。系统能否复用已经核实的成果，省去重复工作？模型选择专家时，先选一个组，再从组内选专家，会不会比直接从全部专家中挑选更高效？
+
+**以实验记录校验为例。** [H4 样例](schema/example_record_v45.json)作为合成记录可以通过校验。只把它的标签改成正式运行，程序就会指出**缺少 5 项信息**。这一步只能检查记录的结构。项目还没有做 GPU 训练或推理实验，节省多少成本、质量能否保持都需要实测。
 
 在 macOS 或 Linux 上，从仓库根目录用 Python 3.11 或更高版本运行。装好依赖后，[校验程序](schema/check_records.py)可以离线使用。Windows 用户把 `.venv/bin/python` 换成 `.venv\Scripts\python.exe`。
 
@@ -16,7 +18,7 @@ python3 -m venv .venv
 
 程序会输出 `NOT_RUN None` 和 `Relabeled run rejected on 5 fields`。正式运行需要代码版本、数据快照、数据摘要、许可和授权。演示只改内存副本。用 `.venv/bin/python schema/check_records.py my_record.json` 可以检查自己的 v4.5 记录。旧版 v4.4 记录加 `--legacy`。
 
-**研究进度。** [仓内快照](RELEASE_NOTES.md#record-checks-2026-12-31)为 v4.5 规约和 v4.5.1 增补提供记录校验。通过校验只说明结构符合要求。本项目尚未执行 GPU 训练或推理，拟定阈值、估算和外部研究结果仍需和项目实测分开。
+**研究进度。** [仓内快照](RELEASE_NOTES.md#record-checks-2026-12-31)为 v4.5 规约和 v4.5.1 增补提供记录校验。拟定阈值可用来设计实验，估算和外部研究结果需与自己的测量值分开记录。
 
 ## 不用 GPU，先读懂一份记录
 
