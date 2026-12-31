@@ -1,22 +1,18 @@
 # HS-MoE v4.5 · Hierarchical Streaming Mixture-of-Experts
 
-**Can a model give equally good answers with less computation by finding the right information and activating only the parts it needs?** HS-MoE gives research teams a way to test this idea. Set the same targets for answer quality, timeliness and safety, then compare the total cost of answering the same questions.
+**HS-MoE is a proposed language-model architecture.** A shared backbone handles general capabilities, and a router activates only a few specialist modules for each token. The goal is to reduce computation while maintaining answer quality.
 
-**Use the report to choose a comparison, the CPU checklist to prepare data and the [offline checker](schema/check_records.py) to list gaps in run records.** The repository supplies the experiment design and validation tools. GPU training and inference experiments are pending, so no measured GPU savings are available.
+For researchers working on retrieval, training or inference, the repository provides three tools.
+
+- **Design controlled experiments.** Use the report to choose baselines and match budgets and quality targets.
+- **Prepare runs on a CPU.** Use the preflight checklist to pin inputs and plan checks before allocating GPU time.
+- **Check experiment records.** Use the [offline checker](schema/check_records.py) to flag missing or invalid fields in v4.4 and v4.5 records.
+
+GPU training and inference results are pending.
 
 [简体中文](README.zh-CN.md) · [Technical report (PDF)](HS-MoE_v4.5_Technical_Report_EN.pdf) · [Report index](report/v4.5/index.md) · [Research guide](README.en.md) · [CPU preflight](docs/S0_checklist.en.md)
 
-The protocol separates three questions.
-
-- **Can retrieval use the right evidence for the date in question?** An event may be corrected later. Compare ordinary retrieval with filters that check the effective time, or both the effective time and when the correction became available.
-- **Does grouping experts help?** A router selects which modules, called experts, to activate for an input. Compare grouped and flat routing at equal capacity, activating the same number of slots in each layer.
-- **What does an equivalent result cost?** Hold the budget and quality targets fixed. Include training, inference, retries and failures. Record any cost you could not observe.
-
-Since v4.4, the protocol has evaluated retrieval systems and models separately. Small-model routing tests leave open how much GPU memory a native mixture-of-experts model needs and how much weight data it moves. Those require separate tests. The v4.5.1 supplement proposes a further study of task planning and reusable methods in personal workflows.
-
 [Archived report and supplement on Zenodo](https://doi.org/10.5281/zenodo.24991529) · [v4.5.1 release](https://github.com/lilinping/hs-moe/releases/tag/v4.5.1)
-
-We tested the checker on [the v4.5 sample](schema/example_record_v45.json). Changing one label made this synthetic record look like a real run. The old quick check accepted the label. The new check rejected the record because it lacked a code revision, data snapshot, data hash, license and authorization. [Reproduce the check](#offline-demo-output) on a CPU. GPU savings remain unmeasured.
 
 ## How to evaluate a claim
 
@@ -28,6 +24,8 @@ We tested the checker on [the v4.5 sample](schema/example_record_v45.json). Chan
 
 Suppose a correction published on Wednesday says a policy took effect on Monday. H4 checks permissions first, then separates the date the policy applies from the date the correction became available. A Monday evidence cutoff excludes the Wednesday correction. A later cutoff can make that correction eligible for the same Monday question. Using unauthorized evidence or evidence from after the cutoff fails the test.
 
+H4 also tests what happens when the system revalidates a prior answer, retrieves fresh evidence, or calls a deterministic tool. Treat an error as a training candidate only after it persists on independent probes with verified evidence and a working tool.
+
 | Research question | Comparison | Evidence to collect |
 | --- | --- | --- |
 | Track A · H4 temporal knowledge | Replay the same groups of events through ordinary retrieval-augmented generation (RAG), a filter using one time, and the Temporal Knowledge Engine using both times | Whether answers are correct for the requested time, false training triggers per thousand requests, and how many genuine capability gaps the system finds |
@@ -36,6 +34,8 @@ Suppose a correction published on Wednesday says a policy took effect on Monday.
 | Native MoE inference | Use the same checkpoint to test how much of the model fits and how weight caching performs in separate comparisons | Peak GPU memory (HBM), actual bytes of weights transferred, and service metrics |
 
 The protocol uses Qwen3-0.6B-Base for smoke tests and Qwen3-1.7B-Base for screening. H8 starts with CPU comparisons that switch individual caching and scheduling factors on and off. H6a/b and H7 start with CPU or trace screening. Assess the routing and learning tests separately from the native inference tests. For a later lifecycle comparison, judge quality alongside training, inference and rerun costs, with failed attempts included.
+
+[Constructor Lab](https://github.com/lilinping/constructor-lab) compares ways of doing the same work on a project with existing models and tools. One example it documents is resending a full brief versus sending only the update for [Codex Latency Doctor](https://github.com/lilinping/codex-latency-doctor). Its ledger tracks accepted deliveries and the cost of attempts and retries. HS-MoE's core protocol separately tests which retrieval rules, expert choices and resource strategies to use. The v4.5.1 supplement proposes a related workflow study on task planning and how reusable methods change over time. Those proposed comparisons need their own evidence.
 
 ## Read a run record without a GPU
 
@@ -65,7 +65,9 @@ The two checks confirm that the top-level required fields are present and that t
 
 ## What the record checker catches
 
-The offline [checker](schema/check_records.py) validates the bundled examples and accepts local records written against either schema. The [repository snapshot](RELEASE_NOTES.md#record-checks-2026-12-31) documents the tool that accompanies the v4.5 protocol and v4.5.1 supplement.
+The offline [checker](schema/check_records.py) checks the bundled examples or a local JSON record against the selected v4.4 or v4.5 schema. The v4.5 contract can catch an invalid timestamp or a run marked `PASS` with no numeric primary metric. Reviewers still need to verify the data, the permissions and the reported measurement. The [repository snapshot](RELEASE_NOTES.md#record-checks-2026-12-31) documents these checks.
+
+Try [the v4.5 sample](schema/example_record_v45.json) and [reproduce the check](#offline-demo-output).
 
 We ran the [original quick example](https://github.com/lilinping/hs-moe/blob/de3996ba8599a8a81011b1ecb3f4ebde6cd9ffe1/README.md#read-a-run-record-without-a-gpu) and the [current checker](schema/check_records.py) offline with the same [synthetic H4 record](schema/example_record_v45.json) and v4.5 schema. In the second row, we changed only `record_kind` from `synthetic_fixture` to `run`.
 
@@ -74,7 +76,7 @@ We ran the [original quick example](https://github.com/lilinping/hs-moe/blob/de3
 | Original synthetic [H4 example](schema/example_record_v45.json) | Prints `NOT_RUN None` and exits with code 0 | Accepts the record as synthetic (exit 0) |
 | Same record labeled as a real run | Still prints `NOT_RUN None` and exits with code 0 | Rejects it (exit 1) because code revision, data snapshot, hash, license and authorization are missing |
 
-The five missing values show which fields the checker enforces under the real-run rules. A passing record gives you a consistent format for review. Use the protocol's proposed thresholds to plan experiments and keep estimates and external findings separate from your own measurements. [See the offline demo output](#offline-demo-output).
+Use the stated thresholds to plan an experiment. When reporting results, distinguish your measurements, estimates and the findings of other studies. The comparison above measures validation behavior on one fixture. [See the offline demo output](#offline-demo-output).
 
 ### Offline demo output
 
