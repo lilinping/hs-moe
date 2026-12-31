@@ -73,6 +73,30 @@ NOT_RUN None
 
 规约指定用 Qwen3-0.6B-Base 做冒烟测试，用 Qwen3-1.7B-Base 做初筛。H8 先做 CPU 消融，H6a/b 和 H7 先做 CPU 或轨迹筛选。演化锚点和物理锚点独立判定。
 
+## 校验器能查出什么
+
+我们用同一份 [H4 合成记录](schema/example_record_v45.json)和 v4.5 数据契约，离线运行了[旧版快速示例](https://github.com/lilinping/hs-moe/blob/de3996ba8599a8a81011b1ecb3f4ebde6cd9ffe1/README.md#read-a-run-record-without-a-gpu)和[当前校验器](schema/check_records.py)。第二行只把 `record_kind` 从 `synthetic_fixture` 改成 `run`。
+
+| 输入 | 旧版快速示例 | 当前校验器 |
+| --- | --- | --- |
+| 原始合成记录 | 打印 `NOT_RUN None` 并正常退出 | 按合成记录通过校验 |
+| 同一份记录改标为正式运行 | 仍打印 `NOT_RUN None` 并正常退出 | 拒绝该记录，指出缺少代码版本、数据快照、数据摘要、许可和授权 |
+
+快速示例检查必填的顶层字段和协议版本。当前校验器还会检查正式运行所需的字段。模型的回答质量和算力成本仍待实验验证。[查看离线演示输出](#离线演示输出)。
+
+### 离线演示输出
+
+按上方步骤安装后，运行 `.venv/bin/python schema/check_records.py`。内置演示在内存中改标，并打印以下信息。
+
+```text
+Relabeled run rejected on 5 fields
+data.authorization
+data.data_hash
+data.license
+data.snapshot
+protocol.fixed_revisions.code
+```
+
 ## 首轮预算
 
 | 阶段 | GPU 小时上限 |

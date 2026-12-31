@@ -73,6 +73,30 @@ Suppose a correction about Monday arrives on Wednesday. Can a retrieval system a
 
 The protocol specifies Qwen3-0.6B-Base for smoke tests and Qwen3-1.7B-Base for screening. H8 starts with CPU ablations. H6a/b and H7 start with CPU or trace screening. Evaluate the evolution and physical anchors independently.
 
+## What the record checker catches
+
+We ran the [original quick example](https://github.com/lilinping/hs-moe/blob/de3996ba8599a8a81011b1ecb3f4ebde6cd9ffe1/README.md#read-a-run-record-without-a-gpu) and the [current checker](schema/check_records.py) offline on the same [synthetic H4 record](schema/example_record_v45.json) and v4.5 schema. In the second row, we changed only `record_kind` from `synthetic_fixture` to `run`.
+
+| Input | Original quick example | Current checker |
+| --- | --- | --- |
+| Original synthetic record | Prints `NOT_RUN None` and exits successfully | Accepts the record as synthetic |
+| Same record labeled as a real run | Still prints `NOT_RUN None` and exits successfully | Rejects it because code revision, data snapshot, hash, license and authorization are missing |
+
+The quick example checks required top-level fields and the protocol version. The checker also applies the schema rules for real runs. Answer quality and compute savings still need to be measured in experiments. [See the offline demo output](#offline-demo-output).
+
+### Offline demo output
+
+After the setup above, run `.venv/bin/python schema/check_records.py`. The bundled demo changes the label in memory and prints these lines.
+
+```text
+Relabeled run rejected on 5 fields
+data.authorization
+data.data_hash
+data.license
+data.snapshot
+protocol.fixed_revisions.code
+```
+
 ## First-round budget
 
 | Stage | GPU-hour cap |
