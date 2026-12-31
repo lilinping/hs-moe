@@ -1,14 +1,14 @@
 # HS-MoE v4.5 · Hierarchical Streaming Mixture-of-Experts
 
-**HS-MoE is a proposed language-model architecture.** A shared backbone handles general capabilities, and a router activates only a few specialist modules for each token. The goal is to reduce computation while maintaining answer quality.
+**HS-MoE proposes a way to spend less computing power on each answer while maintaining its quality.** Requests can share the same basic language abilities while needing different specialist skills. The design keeps the common part of the model active and switches on only the specialist modules needed for each piece of input.
 
-For researchers working on retrieval, training or inference, the repository provides three tools.
+For researchers working on retrieval, training or inference, the repository helps make three decisions.
 
-- **Design controlled experiments.** Use the report to choose baselines and match budgets and quality targets.
-- **Prepare runs on a CPU.** Use the preflight checklist to pin inputs and plan checks before allocating GPU time.
-- **Check experiment records.** Use the [offline checker](schema/check_records.py) to flag missing or invalid fields in v4.4 and v4.5 records.
+- **What to compare.** Use the report to choose a baseline and set the same quality and budget rules before testing a change to retrieval, expert selection or inference.
+- **When a run is ready for the GPU.** Use the CPU preflight checklist to verify software and data versions, check run inputs and review cache behavior from traces.
+- **Which results need a closer look.** Use the [offline checker](schema/check_records.py) to find missing or invalid fields in v4.4 and v4.5 records. Use the protocol to distinguish stale evidence or a failed tool from an error the model keeps making.
 
-GPU training and inference results are pending.
+In the CPU demo, a synthetic record passes under its original label. Changing the label to a real run makes the checker reject it. GPU tests are still needed to measure the proposed model's answer quality and computing costs.
 
 [简体中文](README.zh-CN.md) · [Technical report (PDF)](HS-MoE_v4.5_Technical_Report_EN.pdf) · [Report index](report/v4.5/index.md) · [Research guide](README.en.md) · [CPU preflight](docs/S0_checklist.en.md)
 
@@ -26,6 +26,8 @@ Suppose a correction published on Wednesday says a policy took effect on Monday.
 
 H4 also tests what happens when the system revalidates a prior answer, retrieves fresh evidence, or calls a deterministic tool. Treat an error as a training candidate only after it persists on independent probes with verified evidence and a working tool.
 
+In the model design, the shared path remains active and the router chooses which experts process each token.
+
 | Research question | Comparison | Evidence to collect |
 | --- | --- | --- |
 | Track A · H4 temporal knowledge | Replay the same groups of events through ordinary retrieval-augmented generation (RAG), a filter using one time, and the Temporal Knowledge Engine using both times | Whether answers are correct for the requested time, false training triggers per thousand requests, and how many genuine capability gaps the system finds |
@@ -35,7 +37,7 @@ H4 also tests what happens when the system revalidates a prior answer, retrieves
 
 The protocol uses Qwen3-0.6B-Base for smoke tests and Qwen3-1.7B-Base for screening. H8 starts with CPU comparisons that switch individual caching and scheduling factors on and off. H6a/b and H7 start with CPU or trace screening. Assess the routing and learning tests separately from the native inference tests. For a later lifecycle comparison, judge quality alongside training, inference and rerun costs, with failed attempts included.
 
-[Constructor Lab](https://github.com/lilinping/constructor-lab) compares ways of doing the same work on a project with existing models and tools. One example it documents is resending a full brief versus sending only the update for [Codex Latency Doctor](https://github.com/lilinping/codex-latency-doctor). Its ledger tracks accepted deliveries and the cost of attempts and retries. HS-MoE's core protocol separately tests which retrieval rules, expert choices and resource strategies to use. The v4.5.1 supplement proposes a related workflow study on task planning and how reusable methods change over time. Those proposed comparisons need their own evidence.
+The v4.5.1 supplement proposes a separate study of task planning and reusable methods. [Constructor Lab](https://github.com/lilinping/constructor-lab) illustrates how to compare workflows within a project. In [Codex Latency Doctor](https://github.com/lilinping/codex-latency-doctor), it compared resending a full brief with sending only the update. Lab tracks accepted deliveries, failed attempts and retries. The HS-MoE workflow study still needs its own measurements.
 
 ## Read a run record without a GPU
 
