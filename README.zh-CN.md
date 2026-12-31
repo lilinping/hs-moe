@@ -1,36 +1,45 @@
 # HS-MoE v4.5 · 分层流式混合专家模型
 
-**HS-MoE 研究怎样在保持回答质量的同时，降低 AI 的计算成本。** 仓库里有技术报告、对照实验方案和检查实验记录的工具。
+**如果模型能找到当时可用的资料，又只调用回答所需的部分，能否用更少的算力保持回答质量？** HS-MoE 给研究检索、模型训练和推理的团队提供一套对照实验方案。它要求先约定质量、时效和安全标准，再比较回答同一批问题的总成本。
+
+**现在可以用技术报告选择对照方法，按 CPU 预检清单准备数据，用[离线校验器](schema/check_records.py)列出实验记录缺少的内容。** 仓库提供实验设计和检查工具。GPU 训练和推理实验仍待执行，尚无实测节省比例。
 
 [English](README.md) · [中文技术报告 PDF](HS-MoE_v4.5_技术研究报告.pdf) · [报告索引](report/v4.5/index.md) · [英文研究索引](README.en.md) · [用 CPU 做预检](docs/S0_checklist.md)
 
-| 研究问题 | 怎么验证 |
-| --- | --- |
-| 能不能复用已有成果，又不把过时的答案拿来用 | 用同一批问题比较不同检索方法，专门加入事后更正和当时还不知道的信息。 |
-| 模型能不能更快地选对专家 | 在容量相同的前提下，比较直接从全部专家中选，和先选小组再选组内专家。 |
-| 少花了算力，质量有没有跟着下降 | 在相同预算下比较回答质量和计算成本，把失败、重跑和推理的开销一并记下。 |
+这套方案把三个问题分开验证。
 
-**研究进度**　当前交付的是实验方案和记录校验工具。GPU 训练和推理实验仍待开展，实际降本幅度尚未测出。
+- **怎样避免用错时间的资料？** 同一事件可能事后更正。检索时分别考虑事件何时生效、更正何时可见。对同一批问题，比较普通检索、只看一个时间和同时看两个时间的回答。
+- **给专家分组有用吗？** 专家是模型内部的子模块，路由决定每次输入要启用哪些模块。让分组路由和平坦路由的容量相等、每层激活相同数量的槽，再比较表现。
+- **完成同样质量的任务要花多少？** 预算和质量要求保持一致，把训练、推理、重试和失败都计入成本。没测全的部分单独标明。
+
+从 v4.4 起，系统检索与模型本身分别评估。小模型的路由结果无法回答原生混合专家模型占多少显存、需要搬运多少权重，后两项要在 GPU 上单独测量。v4.5.1 增补提出另一个待验证的问题，即个人工作流怎样规划任务、改进可复用的方法。
 
 [Zenodo 报告与增补存档](https://doi.org/10.5281/zenodo.24991529) · [v4.5.1 发布包](https://github.com/lilinping/hs-moe/releases/tag/v4.5.1)
 
-**以实验记录校验为例。** [H4 样例](schema/example_record_v45.json)作为合成记录可以通过校验。只把它的标签改成正式运行，程序就会指出**缺少 5 项信息**。这一步只能检查记录的结构。项目还没有做 GPU 训练或推理实验，节省多少成本、质量能否保持都需要实测。
+我们把 [v4.5 的合成样例](schema/example_record_v45.json)改标成真实运行。旧的快速检查正常退出，新校验器拒绝了这份记录，并列出缺少的五项信息，包括代码版本、数据快照、数据摘要、许可和授权。[用 CPU 复现检查](#离线演示输出)。GPU 能省多少仍待实测。
 
-在 macOS 或 Linux 上，从仓库根目录用 Python 3.11 或更高版本运行。装好依赖后，[校验程序](schema/check_records.py)可以离线使用。Windows 用户把 `.venv/bin/python` 换成 `.venv\Scripts\python.exe`。
+## 从一个研究问题开始
 
-```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install 'jsonschema[format-nongpl]>=4.18,<5'
-.venv/bin/python schema/check_records.py
-```
+1. 从[技术报告](report/v4.5/technical-report.en.md)选一个假设，写清楚拿什么做对照、一次独立重复按什么计算，以及出现什么结果就应推翻假设。
+2. 按 [S0 清单](docs/S0_checklist.md)提前固定数据、模型与代码版本、权限、配对种子或其他重复单元、最小执行范围和停止规则。
+3. 记录结果、失败和未启动的运行。因预算提前停止时，记录截至停止时的实际开销，并把总成本标为未完整观测。用[复核模板](.github/ISSUE_TEMPLATE/criteria_regression.md)提交别人可以复现的分歧。
 
-程序会输出 `NOT_RUN None` 和 `Relabeled run rejected on 5 fields`。正式运行需要代码版本、数据快照、数据摘要、许可和授权。演示只改内存副本。用 `.venv/bin/python schema/check_records.py my_record.json` 可以检查自己的 v4.5 记录。旧版 v4.4 记录加 `--legacy`。
+## 验证设计
 
-**研究进度。** [仓内快照](RELEASE_NOTES.md#record-checks-2026-12-31)为 v4.5 规约和 v4.5.1 增补提供记录校验。拟定阈值可用来设计实验，估算和外部研究结果需与自己的测量值分开记录。
+假设周三发布的更正说明一条规则从周一生效。H4 先查权限，再分别检查规则何时适用、更正何时可见。证据截止在周一时，周三的更正必须排除。把截止时间推迟后，同一个关于周一的问题才可能用上它。越权或使用截止时间之后的证据都直接判失败。
+
+| 研究问题 | 对照方式 | 要保留的证据 |
+| --- | --- | --- |
+| Track A · H4 时间知识 | 用同一批事件簇对照普通检索增强生成（RAG）、单时点过滤和检查两个时点的时间知识引擎 | 答案与所问时点是否一致、每千请求误触发训练的次数、能发现多少真实能力缺口 |
+| Track B · [H1c 路由](report/v4.5/technical-report.en.md#h1c-primary-comparison-at-equal-capacity) | 在四个注入层分别做对照。分层路由选一个部门槽和该部门三个岗位中的一个，平坦路由从同样八个等宽槽中选两个 | 两组容量相等，每层都激活两个槽。[索引](report/v4.5/index.md)说明两个共享槽和六个岗位槽 |
+| Track B · H3 反馈 | 在相同预算下，比较固定配比、按训练损失采样和按持续出现的能力测试错误分配预算 | 配对评估记录，包括生成和评分成本 |
+| 原生 MoE 推理 | 用同一模型检查点分别测试能驻留多少权重、缓存权重能带来什么效果 | GPU 显存（HBM）峰值、实际搬运的权重字节数和服务指标 |
+
+规约用 Qwen3-0.6B-Base 做冒烟测试，用 Qwen3-1.7B-Base 做初筛。H8 先在 CPU 上逐项切换缓存和调度因素做对照，H6a/b 和 H7 先做 CPU 或轨迹筛选。路由和学习的试验与原生推理试验分别验收。后续比较全流程成本时，要同时核对质量，并计入训练、推理、重跑和失败开销。
 
 ## 不用 GPU，先读懂一份记录
 
-如果只想快速查看，无需安装依赖。在仓库根目录用 Python 3 对照 [v4.5 契约](schema/data_contract_v45.json)，检查 [H4 合成示例](schema/example_record_v45.json)。
+从仓库根目录用 Python 3，可以按 [v4.5 契约](schema/data_contract_v45.json)快速查看 [H4 合成示例](schema/example_record_v45.json)。这一步只用 Python 标准库。
 
 ```sh
 python3 -IBS - <<'PY'
@@ -52,41 +61,32 @@ synthetic_fixture v4.5 H4
 NOT_RUN None
 ```
 
-样例包含必需的顶层字段，声明的协议版本也相符。`NOT_RUN` 表明实验没有执行，主指标缺失，应保留为未知。上面只核两项结构条件。完整校验需要支持 JSON Schema Draft 2020-12 的验证器。
-
-## 从一个研究问题开始
-
-1. 在[技术报告](report/v4.5/technical-report.en.md)中选一项假设，写明对照、重复单元和足以推翻它的结果。
-2. 按 [S0 清单](docs/S0_checklist.md) 固定数据、模型与代码版本、权限、配对种子或其他重复单元、最小执行范围和停止规则。
-3. 记录结果、失败、缺跑和右删失成本。可复现的分歧用[复核模板](.github/ISSUE_TEMPLATE/criteria_regression.md)说明。
-
-假设周三才收到一份追溯到周一的更正。如果只允许看周一已有的证据，系统能答对周一的问题吗？H4 先过滤权限，再检查事实的适用时点和证据的可见截止时点。截止周一时，系统必须排除周三的更正。如果截止日期推迟，回答同一个周一的问题就可能用上这份更正。越权或泄漏未来信息都直接判失败。
-
-## 验证设计
-
-| 研究问题 | 对照方式 | 要保留的证据 |
-| --- | --- | --- |
-| Track A · H4 时间知识 | 对同一批事件簇，分别使用普通 RAG、单时点过滤和双时点时间知识引擎 | 时间一致正确率、每千请求训练误触发次数、真实能力缺口召回 |
-| Track B · [H1c 路由](report/v4.5/technical-report.en.md#h1c-primary-comparison-at-equal-capacity) | 四个注入层分别对照。分层路由选一个部门槽和该部门三个岗位中的一个，平坦路由从同样八个等宽槽中选两个 | 容量与激活数相同。[索引](report/v4.5/index.md)说明两个共享槽和六个岗位槽的口径 |
-| Track B · H3 反馈 | 等预算比较固定配比、损失采样和持续能力误差反馈 | 配对评估记录，包括生成和评分成本 |
-| 原生 MoE 推理 | 在同一检查点分别验证推理容量和权重缓存 | HBM 峰值、权重实际搬运字节数和服务指标 |
-
-规约指定用 Qwen3-0.6B-Base 做冒烟测试，用 Qwen3-1.7B-Base 做初筛。H8 先做 CPU 消融，H6a/b 和 H7 先做 CPU 或轨迹筛选。演化锚点和物理锚点独立判定。
+这两项检查确认顶层必填字段齐全，声明的协议版本相符。`NOT_RUN None` 表示实验未执行，主指标仍未知。完整校验使用 JSON Schema Draft 2020-12。
 
 ## 校验器能查出什么
 
-我们用同一份 [H4 合成记录](schema/example_record_v45.json)和 v4.5 数据契约，离线运行了[旧版快速示例](https://github.com/lilinping/hs-moe/blob/de3996ba8599a8a81011b1ecb3f4ebde6cd9ffe1/README.md#read-a-run-record-without-a-gpu)和[当前校验器](schema/check_records.py)。第二行只把 `record_kind` 从 `synthetic_fixture` 改成 `run`。
+离线[校验程序](schema/check_records.py)可以验证仓库附带的示例，也可以按对应版本的契约检查自己的记录。[仓内快照](RELEASE_NOTES.md#record-checks-2026-12-31)记录了这项配套工具，对应 v4.5 规约和 v4.5.1 增补。
+
+我们用同一份 [H4 合成记录](schema/example_record_v45.json)和 v4.5 契约，离线对照[旧版快速示例](https://github.com/lilinping/hs-moe/blob/de3996ba8599a8a81011b1ecb3f4ebde6cd9ffe1/README.md#read-a-run-record-without-a-gpu)和[当前校验器](schema/check_records.py)。第二行只把 `record_kind` 从 `synthetic_fixture` 改成 `run`。
 
 | 输入 | 旧版快速示例 | 当前校验器 |
 | --- | --- | --- |
-| 原始合成记录 | 打印 `NOT_RUN None` 并正常退出 | 按合成记录通过校验 |
-| 同一份记录改标为正式运行 | 仍打印 `NOT_RUN None` 并正常退出 | 拒绝该记录，指出缺少代码版本、数据快照、数据摘要、许可和授权 |
+| 原始 [H4 合成样例](schema/example_record_v45.json) | 打印 `NOT_RUN None`，退出码为 0 | 按合成记录通过校验，退出码为 0 |
+| 同一份记录改标为正式运行 | 仍打印 `NOT_RUN None`，退出码为 0 | 拒绝该记录，退出码为 1。缺少代码版本、数据快照、数据摘要、许可和授权 |
 
-快速示例检查必填的顶层字段和协议版本。当前校验器还会检查正式运行所需的字段。模型的回答质量和算力成本仍待实验验证。[查看离线演示输出](#离线演示输出)。
+缺少的五项说明了校验器对正式运行记录的要求。通过校验后，可以按统一格式审阅记录。规约中的拟定阈值可用于设计实验，估算和外部论文的结果应与自己的测量分开记录。[查看离线演示输出](#离线演示输出)。
 
 ### 离线演示输出
 
-按上方步骤安装后，运行 `.venv/bin/python schema/check_records.py`。内置演示在内存中改标，并打印以下信息。
+在 macOS 或 Linux 上，从仓库根目录用 Python 3.11 或更高版本运行。装好依赖后可以离线运行。Windows 用户把 `.venv/bin/python` 换成 `.venv\Scripts\python.exe`。
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install 'jsonschema[format-nongpl]>=4.18,<5'
+.venv/bin/python schema/check_records.py
+```
+
+`.venv/bin/python schema/check_records.py` 会先为原样例打印 `NOT_RUN None`，再修改内存里的副本并输出以下信息。磁盘上的样例文件保持原样。
 
 ```text
 Relabeled run rejected on 5 fields
@@ -96,6 +96,8 @@ data.license
 data.snapshot
 protocol.fixed_revisions.code
 ```
+
+用 `.venv/bin/python schema/check_records.py my_record.json` 检查自己的 v4.5 记录。旧版 v4.4 记录加 `--legacy`。
 
 ## 首轮预算
 

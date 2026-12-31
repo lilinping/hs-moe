@@ -1,36 +1,45 @@
 # HS-MoE v4.5 · Hierarchical Streaming Mixture-of-Experts
 
-**HS-MoE is a research project on lowering the cost of AI without sacrificing answer quality.** It provides a technical report, controlled experiment designs and checks for the data behind a result.
+**Can a model give equally good answers with less computation by finding the right information and activating only the parts it needs?** HS-MoE gives research teams a way to test this idea. Set the same targets for answer quality, timeliness and safety, then compare the total cost of answering the same questions.
+
+**Use the report to choose a comparison, the CPU checklist to prepare data and the [offline checker](schema/check_records.py) to list gaps in run records.** The repository supplies the experiment design and validation tools. GPU training and inference experiments are pending, so no measured GPU savings are available.
 
 [简体中文](README.zh-CN.md) · [Technical report (PDF)](HS-MoE_v4.5_Technical_Report_EN.pdf) · [Report index](report/v4.5/index.md) · [Research guide](README.en.md) · [CPU preflight](docs/S0_checklist.en.md)
 
-| Research question | How the experiment tests it |
-| --- | --- |
-| Can the system reuse prior answers without repeating stale facts? | Compare retrieval methods on the same questions, including corrections and facts that only became available later. |
-| Could a model spend less work choosing the right experts? | Compare choosing a group and then a specialist with choosing directly from all experts at equal capacity. |
-| Does a cheaper run still deliver the same quality? | Match budgets, record failed attempts and measure quality alongside compute and inference costs. |
+The protocol separates three questions.
 
-**Research status** — The current release documents how to run and audit the experiments. GPU training and inference results are pending.
+- **Can retrieval use the right evidence for the date in question?** An event may be corrected later. Compare ordinary retrieval with filters that check the effective time, or both the effective time and when the correction became available.
+- **Does grouping experts help?** A router selects which modules, called experts, to activate for an input. Compare grouped and flat routing at equal capacity, activating the same number of slots in each layer.
+- **What does an equivalent result cost?** Hold the budget and quality targets fixed. Include training, inference, retries and failures. Record any cost you could not observe.
+
+Since v4.4, the protocol has evaluated retrieval systems and models separately. Small-model routing tests leave open how much GPU memory a native mixture-of-experts model needs and how much weight data it moves. Those require separate tests. The v4.5.1 supplement proposes a further study of task planning and reusable methods in personal workflows.
 
 [Archived report and supplement on Zenodo](https://doi.org/10.5281/zenodo.24991529) · [v4.5.1 release](https://github.com/lilinping/hs-moe/releases/tag/v4.5.1)
 
-**Example of a record check.** The [H4 example](schema/example_record_v45.json) passes as a synthetic record. Change only its label to a real run and the checker flags **five missing values**. This checks the record’s structure. GPU training and inference experiments are still pending, so the project has no measured cost or quality gains to report.
+We tested the checker on [the v4.5 sample](schema/example_record_v45.json). Changing one label made this synthetic record look like a real run. The old quick check accepted the label. The new check rejected the record because it lacked a code revision, data snapshot, data hash, license and authorization. [Reproduce the check](#offline-demo-output) on a CPU. GPU savings remain unmeasured.
 
-Try it at the repository root with Python 3.11 or later on macOS or Linux. The [checker](schema/check_records.py) works offline after installing the validator. On Windows, use `.venv\Scripts\python.exe` in place of `.venv/bin/python`.
+## How to evaluate a claim
 
-```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install 'jsonschema[format-nongpl]>=4.18,<5'
-.venv/bin/python schema/check_records.py
-```
+1. Pick a hypothesis in the [technical report](report/v4.5/technical-report.en.md). Decide what to compare it with, what counts as one independent repeat, and what result would make you reject the idea.
+2. Follow the [S0 checklist](docs/S0_checklist.en.md). Fix the data, model and code revisions, permissions, paired seeds or other units of replication, minimum run scope and stopping rules before running the comparison.
+3. Log outcomes, failed attempts and runs that never started. If a budget limit stops a run, record its cost up to the stop and mark the total as incomplete. Use the [recheck template](.github/ISSUE_TEMPLATE/criteria_regression.en.md) to report a disagreement someone else can reproduce.
 
-Look for `NOT_RUN None` and `Relabeled run rejected on 5 fields`. A real run would need a code revision, a data snapshot and hash, a license and authorization. The example stays unchanged on disk. Use `.venv/bin/python schema/check_records.py my_record.json` to check a local v4.5 record. Add `--legacy` for v4.4.
+## Validation design
 
-**Research status.** The [repository snapshot](RELEASE_NOTES.md#record-checks-2026-12-31) adds record validation to the v4.5 protocol and v4.5.1 supplement. Use the protocol’s thresholds to plan a test. Keep estimates and findings from other studies separate from your measurements.
+Suppose a correction published on Wednesday says a policy took effect on Monday. H4 checks permissions first, then separates the date the policy applies from the date the correction became available. A Monday evidence cutoff excludes the Wednesday correction. A later cutoff can make that correction eligible for the same Monday question. Using unauthorized evidence or evidence from after the cutoff fails the test.
+
+| Research question | Comparison | Evidence to collect |
+| --- | --- | --- |
+| Track A · H4 temporal knowledge | Replay the same groups of events through ordinary retrieval-augmented generation (RAG), a filter using one time, and the Temporal Knowledge Engine using both times | Whether answers are correct for the requested time, false training triggers per thousand requests, and how many genuine capability gaps the system finds |
+| Track B · [H1c routing](report/v4.5/technical-report.en.md#h1c-primary-comparison-at-equal-capacity) | At each of four injection layers, the hierarchical router chooses a department slot and one of its three role slots. The flat router chooses two from the same eight equal-width slots | Hold capacity and the two active slots fixed across both arms. The [index](report/v4.5/index.md) identifies the two shared and six role slots |
+| Track B · H3 feedback | With the same budget, compare a fixed allocation, sampling by training loss, and allocation based on persistent errors on capability tests | Paired evaluation records, including generation and scoring costs |
+| Native MoE inference | Use the same checkpoint to test how much of the model fits and how weight caching performs in separate comparisons | Peak GPU memory (HBM), actual bytes of weights transferred, and service metrics |
+
+The protocol uses Qwen3-0.6B-Base for smoke tests and Qwen3-1.7B-Base for screening. H8 starts with CPU comparisons that switch individual caching and scheduling factors on and off. H6a/b and H7 start with CPU or trace screening. Assess the routing and learning tests separately from the native inference tests. For a later lifecycle comparison, judge quality alongside training, inference and rerun costs, with failed attempts included.
 
 ## Read a run record without a GPU
 
-For a quick inspection without installing dependencies, use Python 3 at the repository root to read the [synthetic H4 example](schema/example_record_v45.json) against the [v4.5 contract](schema/data_contract_v45.json).
+With Python 3 at the repository root, you can inspect the [synthetic H4 example](schema/example_record_v45.json) using the [v4.5 contract](schema/data_contract_v45.json). This inspection uses only Python's standard library.
 
 ```sh
 python3 -IBS - <<'PY'
@@ -52,41 +61,32 @@ synthetic_fixture v4.5 H4
 NOT_RUN None
 ```
 
-The example contains the required top-level fields and declares the expected protocol version. `NOT_RUN` explains why the primary metric is missing. Treat it as unknown. This quick check covers two structural conditions. Full validation requires a JSON Schema Draft 2020-12 validator.
-
-## How to evaluate a claim
-
-1. Pick a hypothesis in the [technical report](report/v4.5/technical-report.en.md) and write down the control, replication unit and a result that would refute it.
-2. Follow the [S0 checklist](docs/S0_checklist.en.md). Pin the data, model and code revisions, permissions, paired seeds or other replication units, minimum scope and stopping rules.
-3. Record outcomes, failures, missing runs and right-censored costs. Use the [recheck template](.github/ISSUE_TEMPLATE/criteria_regression.en.md) for a reproducible disagreement.
-
-Suppose a correction about Monday arrives on Wednesday. Can a retrieval system answer a question using only what was visible on Monday? H4 first filters by permission, then checks the fact's effective time and the evidence visibility cutoff. With a Monday cutoff, the Wednesday correction must stay hidden. With a later cutoff, it may be eligible for the same Monday question. A permission violation or a leak from the future is a hard failure.
-
-## Validation design
-
-| Research question | Comparison | Evidence to collect |
-| --- | --- | --- |
-| Track A · H4 temporal knowledge | Replay the same event clusters through ordinary RAG, a single-time filter and a dual-time Temporal Knowledge Engine | Time-consistent correctness, false training triggers per thousand requests and recall of genuine capability gaps |
-| Track B · [H1c routing](report/v4.5/technical-report.en.md#h1c-primary-comparison-at-equal-capacity) | On each of four injection layers, choose a department and one of its three roles, or choose two of the same eight equal-width slots with a flat router | Hold capacity and active slot count fixed. The [index](report/v4.5/index.md) explains the two shared and six role slots |
-| Track B · H3 feedback | Compare fixed allocation, loss sampling and sustained capability-error feedback at equal budgets | Paired evaluation records, including generation and scoring costs |
-| Native MoE inference | Use the same checkpoint to test capacity and weight caching separately | Peak HBM, weight bytes transferred and service metrics |
-
-The protocol specifies Qwen3-0.6B-Base for smoke tests and Qwen3-1.7B-Base for screening. H8 starts with CPU ablations. H6a/b and H7 start with CPU or trace screening. Evaluate the evolution and physical anchors independently.
+The two checks confirm that the top-level required fields are present and that the protocol version is correct. `NOT_RUN None` means the experiment did not run and the primary metric is unknown. Full validation uses JSON Schema Draft 2020-12.
 
 ## What the record checker catches
 
-We ran the [original quick example](https://github.com/lilinping/hs-moe/blob/de3996ba8599a8a81011b1ecb3f4ebde6cd9ffe1/README.md#read-a-run-record-without-a-gpu) and the [current checker](schema/check_records.py) offline on the same [synthetic H4 record](schema/example_record_v45.json) and v4.5 schema. In the second row, we changed only `record_kind` from `synthetic_fixture` to `run`.
+The offline [checker](schema/check_records.py) validates the bundled examples and accepts local records written against either schema. The [repository snapshot](RELEASE_NOTES.md#record-checks-2026-12-31) documents the tool that accompanies the v4.5 protocol and v4.5.1 supplement.
+
+We ran the [original quick example](https://github.com/lilinping/hs-moe/blob/de3996ba8599a8a81011b1ecb3f4ebde6cd9ffe1/README.md#read-a-run-record-without-a-gpu) and the [current checker](schema/check_records.py) offline with the same [synthetic H4 record](schema/example_record_v45.json) and v4.5 schema. In the second row, we changed only `record_kind` from `synthetic_fixture` to `run`.
 
 | Input | Original quick example | Current checker |
 | --- | --- | --- |
-| Original synthetic record | Prints `NOT_RUN None` and exits successfully | Accepts the record as synthetic |
-| Same record labeled as a real run | Still prints `NOT_RUN None` and exits successfully | Rejects it because code revision, data snapshot, hash, license and authorization are missing |
+| Original synthetic [H4 example](schema/example_record_v45.json) | Prints `NOT_RUN None` and exits with code 0 | Accepts the record as synthetic (exit 0) |
+| Same record labeled as a real run | Still prints `NOT_RUN None` and exits with code 0 | Rejects it (exit 1) because code revision, data snapshot, hash, license and authorization are missing |
 
-The quick example checks required top-level fields and the protocol version. The checker also applies the schema rules for real runs. Answer quality and compute savings still need to be measured in experiments. [See the offline demo output](#offline-demo-output).
+The five missing values show which fields the checker enforces under the real-run rules. A passing record gives you a consistent format for review. Use the protocol's proposed thresholds to plan experiments and keep estimates and external findings separate from your own measurements. [See the offline demo output](#offline-demo-output).
 
 ### Offline demo output
 
-After the setup above, run `.venv/bin/python schema/check_records.py`. The bundled demo changes the label in memory and prints these lines.
+From the repository root on macOS or Linux, use Python 3.11 or later. After installing the dependency, the checker runs offline. On Windows, use `.venv\Scripts\python.exe` in place of `.venv/bin/python`.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install 'jsonschema[format-nongpl]>=4.18,<5'
+.venv/bin/python schema/check_records.py
+```
+
+The `.venv/bin/python schema/check_records.py` command prints `NOT_RUN None` for the original sample, then changes the label in memory and prints these lines. The sample on disk stays intact.
 
 ```text
 Relabeled run rejected on 5 fields
@@ -96,6 +96,8 @@ data.license
 data.snapshot
 protocol.fixed_revisions.code
 ```
+
+Use `.venv/bin/python schema/check_records.py my_record.json` to validate a local v4.5 record. Add `--legacy` for v4.4.
 
 ## First-round budget
 
